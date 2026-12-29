@@ -697,6 +697,15 @@ html[dir="rtl"] .shell{
 @media (min-width:1024px){ .tabbar{display:none} }
 
 /* ---------- phone topbar: keep it one row ---------- */
+@media (max-width:430px){
+  .topbar-actions [data-act="lang"],.topbar-actions [data-act="theme"]{display:none}
+  .topbar-title h1{font-size:15px}
+}
+@media (max-width:360px){
+  .chip{max-width:100%}
+  .chip.line{white-space:normal}
+  .money-list,.money-list > div{min-width:0}
+}
 @media (max-width:600px){
   .topbar{gap:8px;padding-block:9px}
   .topbar-title p{display:none}
@@ -2493,6 +2502,7 @@ function setTheme(theme){
 function toast(msg){
   const wrap = document.getElementById('toastWrap');
   if (!wrap) return;
+  wrap.querySelectorAll('.toast').forEach(t => t.remove());
   const el = document.createElement('div');
   el.className = 'toast';
   el.innerHTML = ico('check') + '<span>' + msg + '</span>';
@@ -2607,7 +2617,11 @@ function modalVSheet(kind){
         ${ico(SCREEN_ICON[sc])}<span>${t(SCREEN_NAV[sc])}</span>${locked ? '<span class="lock">' + ico('lock') + '</span>' : ''}
       </button>`;
     }).join('') + `</div>`).join('');
-  return modalShell({ title: kind === 'more' ? t('common.more') : t('vert.' + kind), sub: t('app.line'), body });
+  const extra = `<div class="sheet-hd">${t('set.title')}</div><div class="sheet-list">
+      <button class="navitem" data-act="lang" data-arg="${S.lang === 'ar' ? 'en' : 'ar'}">${ico('globe')}<span>${t('common.language')}</span><span class="count">${S.lang === 'ar' ? 'EN' : 'ع'}</span></button>
+      <button class="navitem" data-act="theme" data-arg="${S.theme === 'dark' ? 'light' : 'dark'}">${ico(S.theme === 'dark' ? 'sun' : 'moon')}<span>${t('common.theme')}</span></button>
+    </div>`;
+  return modalShell({ title: kind === 'more' ? t('common.more') : t('vert.' + kind), sub: t('app.line'), body: body + extra });
 }
 function initials(s){
   const parts = String(s).trim().split(/\s+/);
@@ -5140,7 +5154,33 @@ function installPWA(){
     document.head.appendChild(apple);
   } catch(e){}
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
-    navigator.serviceWorker.register('sw.js').catch(function(){ /* offline cache needs sw.js next to this file */ });
+    /* Update path: check for a new worker on load and when the page comes back
+       into view; when a new worker takes control, reload once so the visitor
+       lands on the current build instead of a cached older one. */
+    var hadController = !!navigator.serviceWorker.controller;
+    var reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if (!hadController || reloading) return;
+      var last = 0;
+      try { last = Number(sessionStorage.getItem('dar-last-reload') || 0); } catch(e){}
+      if (Date.now() - last < 15000) return;
+      reloading = true;
+      try { sessionStorage.setItem('dar-last-reload', String(Date.now())); } catch(e){}
+      location.reload();
+    });
+    navigator.serviceWorker.register('sw.js').then(function(reg){
+      var lastCheck = 0;
+      function check(){
+        if (Date.now() - lastCheck < 30000) return;
+        lastCheck = Date.now();
+        try { reg.update(); } catch(e){}
+      }
+      check();
+      document.addEventListener('visibilitychange', function(){
+        if (document.visibilityState === 'visible') check();
+      });
+      window.addEventListener('focus', check);
+    }).catch(function(){ /* offline cache needs sw.js next to this file */ });
   }
 }
 

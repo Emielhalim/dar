@@ -1,17 +1,18 @@
-/* Dar — offline cache. Keep this file next to index.html: a single HTML file
-   cannot register itself as a service worker, so install and offline start
-   need this companion. The app works without it.
+/* Dar — offline cache and update path. Keep this file next to index.html: a
+   single HTML file cannot register itself as a service worker, so install and
+   offline start need this companion. The app works without it.
 
-   Strategy: the page itself is network-first, so a new version is picked up as
-   soon as the device is online; everything else is cache-first. Both fall back
-   to the cached copy when the network is gone. */
-const CACHE = 'dar-v2';
+   Update path: the cache name carries the version, a new worker takes over as
+   soon as it installs (skipWaiting), old caches are deleted on activate, and the
+   page itself is fetched network-first so a deploy is never masked by a cached
+   copy. The page reloads itself once when a new worker takes control. */
+const CACHE = 'dar-v3';
 const SHELL = ['./', './index.html'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE)
-      .then(c => Promise.all(SHELL.map(url => c.add(url).catch(() => null))))
+      .then(c => Promise.all(SHELL.map(url => c.add(new Request(url, {cache:'reload'})).catch(() => null))))
       .then(() => self.skipWaiting())
   );
 });
@@ -22,6 +23,10 @@ self.addEventListener('activate', event => {
       .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
+});
+
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('fetch', event => {
