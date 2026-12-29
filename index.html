@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="dar-build" content="d367fa57da">
+<meta name="dar-build" content="94299bc57c">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d6f66">
 <meta name="description" content="Dar - Property Operations. A front-end prototype of a multi-entity property operations portal. All data is fictional.">
@@ -936,6 +936,34 @@ html[data-theme="dark"] .tabbar{background:rgba(21,28,31,.95)}
   .updnotice .upd-acts{justify-content:flex-end}
 }
 
+
+/* ---------- my space ---------- */
+.profile-hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.profile-hd .avatar.lg{width:52px;height:52px;border-radius:14px;font-size:16px}
+.profile-hd b{display:block;font-size:15px;font-weight:650;letter-spacing:-.01em}
+.profile-hd span{font-size:12px;color:var(--muted)}
+.pref-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.pref-row:last-child{border-bottom:0}
+.pref-row > div:first-child{min-width:0}
+.pref-row b{display:block;font-size:13px;font-weight:600}
+.pref-row span{font-size:11.5px;color:var(--muted)}
+.pref-hd{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:12px 0 2px}
+html[dir="rtl"] .pref-hd{letter-spacing:0}
+.toggle{display:inline-flex;align-items:center;gap:8px;flex:none;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:4px 10px 4px 4px;min-height:32px;transition:background .16s,border-color .16s}
+.toggle .knob{width:20px;height:20px;border-radius:999px;background:var(--surface);box-shadow:var(--shadow-sm);transition:transform .18s var(--ease),background .18s}
+.toggle em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted)}
+.toggle.on{background:var(--accent-soft);border-color:var(--accent)}
+.toggle.on .knob{background:var(--accent)}
+.toggle.on em{color:var(--accent)}
+html[dir="rtl"] .toggle{padding:4px 4px 4px 10px}
+@media (max-width:1023px){
+  .toggle{min-height:44px;padding:6px 12px 6px 6px}
+  .toggle .knob{width:24px;height:24px}
+  .pref-row{min-height:56px}
+}
+.chips-wrap{display:flex;flex-wrap:wrap;gap:6px}
+.chips-wrap .chip{max-width:100%}
+
 /* 8. print stays clean */
 @media print{ .tabbar{display:none!important} }
 
@@ -1401,7 +1429,7 @@ Object.assign(I18N.ar, {
    ============================================================ */
 Object.assign(I18N.en, {
   "nav.overview":"Group overview","nav.devsales":"Sales & handover","nav.brokerage":"Listings & deals","nav.construction":"Projects & claims",
-  "tab.overview":"Overview","upd.title":"A new version of Dar is ready","upd.body":"Update when it suits you. Nothing you are doing is lost.","upd.action":"Update","upd.later":"Not now","common.more":"More","set.install":"Install","set.installHint":"Open Dar full screen and offline on this device.","set.installBtn":"Install app","set.installIOS":"On iPhone and iPad: tap the Share button, then Add to Home Screen.","set.installManual":"Use your browser menu to install Dar or add it to your home screen.","set.installed":"Installed","set.installedBody":"Dar is running as an installed app on this device.","nav.grp.group":"Group","nav.grp.dev":"Development","nav.grp.brok":"Brokerage","nav.grp.cons":"Construction",
+  "tab.overview":"Overview","upd.title":"A new version of Dar is ready","upd.body":"Update when it suits you. Nothing you are doing is lost.","upd.action":"Update","upd.later":"Not now","tenant.scope":"Your home: {name}","nav.myhome":"My home","myspace.title":"My space","myspace.sub":"Your own profile, preferences and recent activity.","myspace.profile":"Profile","myspace.profileSub":"How you appear in Dar.","myspace.email":"Email","myspace.phone":"Mobile","myspace.since":"With the group since","myspace.scope":"Data you can open","myspace.prefs":"Preferences","myspace.prefsSub":"Language, theme and what you get told about.","myspace.langHint":"Applies to the whole app on this device.","myspace.themeHint":"Light or dark, kept on this device.","myspace.notifs":"Notifications","myspace.activity":"Recent activity","myspace.activitySub":"The last few things you opened.","myspace.noActivity":"Nothing yet. Open a screen and it shows up here.","myspace.access":"What you can open","myspace.accessSub":"Set by your role. Anything outside it is not shown at all.","common.on":"On","common.off":"Off","notif.approvals":"Approvals waiting on me","notif.approvalsHint":"When something needs your decision.","notif.arrears":"Arrears and collections","notif.arrearsHint":"When a payment goes past its due date.","notif.wos":"Work orders assigned to me","notif.wosHint":"New jobs and SLA warnings.","notif.weekly":"Weekly summary","notif.weeklyHint":"One digest every Sunday morning.","common.more":"More","set.install":"Install","set.installHint":"Open Dar full screen and offline on this device.","set.installBtn":"Install app","set.installIOS":"On iPhone and iPad: tap the Share button, then Add to Home Screen.","set.installManual":"Use your browser menu to install Dar or add it to your home screen.","set.installed":"Installed","set.installedBody":"Dar is running as an installed app on this device.","nav.grp.group":"Group","nav.grp.dev":"Development","nav.grp.brok":"Brokerage","nav.grp.cons":"Construction",
   "vert.dev":"Development","vert.brok":"Brokerage","vert.cons":"Construction",
   "group.sub3":"Three verticals, three countries, one ownership",
   "group.openVertical":"Open","pnl.revenue":"Revenue","pnl.cost":"Cost","pnl.margin":"Margin","pnl.marginPct":"margin",
@@ -1444,7 +1472,7 @@ Object.assign(I18N.en, {
 });
 Object.assign(I18N.ar, {
   "nav.overview":"نظرة المجموعة","nav.devsales":"المبيعات والتسليم","nav.brokerage":"العروض والصفقات","nav.construction":"المشاريع والمستخلصات",
-  "tab.overview":"نظرة عامة","upd.title":"إصدار جديد من دار جاهز","upd.body":"حدّث وقت ما يناسبك، ولن تفقد أي شيء تعمل عليه.","upd.action":"تحديث","upd.later":"لاحقًا","common.more":"المزيد","set.install":"التثبيت","set.installHint":"افتح دار بملء الشاشة وبدون إنترنت على هذا الجهاز.","set.installBtn":"تثبيت التطبيق","set.installIOS":"على آيفون وآيباد: اضغط زر المشاركة ثم إضافة إلى الشاشة الرئيسية.","set.installManual":"استخدم قائمة المتصفح لتثبيت دار أو إضافته إلى الشاشة الرئيسية.","set.installed":"مثبَّت","set.installedBody":"دار يعمل الآن كتطبيق مثبَّت على هذا الجهاز.","nav.grp.group":"المجموعة","nav.grp.dev":"التطوير","nav.grp.brok":"الوساطة","nav.grp.cons":"الإنشاءات",
+  "tab.overview":"نظرة عامة","upd.title":"إصدار جديد من دار جاهز","upd.body":"حدّث وقت ما يناسبك، ولن تفقد أي شيء تعمل عليه.","upd.action":"تحديث","upd.later":"لاحقًا","tenant.scope":"مسكنك: {name}","nav.myhome":"مسكني","myspace.title":"مساحتي","myspace.sub":"ملفك وتفضيلاتك ونشاطك الأخير.","myspace.profile":"الملف","myspace.profileSub":"كيف يظهر اسمك في دار.","myspace.email":"البريد الإلكتروني","myspace.phone":"الجوال","myspace.since":"مع المجموعة منذ","myspace.scope":"البيانات المتاحة لك","myspace.prefs":"التفضيلات","myspace.prefsSub":"اللغة والمظهر وما تصلك عنه إشعارات.","myspace.langHint":"يُطبَّق على التطبيق كله على هذا الجهاز.","myspace.themeHint":"فاتح أو داكن، محفوظ على هذا الجهاز.","myspace.notifs":"الإشعارات","myspace.activity":"النشاط الأخير","myspace.activitySub":"آخر ما فتحته.","myspace.noActivity":"لا يوجد بعد. افتح أي شاشة وستظهر هنا.","myspace.access":"ما يمكنك فتحه","myspace.accessSub":"يحدده دورك، وما هو خارجه لا يظهر أصلًا.","common.on":"مفعّل","common.off":"متوقف","notif.approvals":"موافقات بانتظاري","notif.approvalsHint":"عندما يحتاج شيء قرارك.","notif.arrears":"المتأخرات والتحصيل","notif.arrearsHint":"عندما يتجاوز دفعة موعد استحقاقها.","notif.wos":"أوامر عمل مسندة إليّ","notif.wosHint":"أعمال جديدة وتحذيرات الـSLA.","notif.weekly":"ملخص أسبوعي","notif.weeklyHint":"رسالة واحدة صباح كل أحد.","common.more":"المزيد","set.install":"التثبيت","set.installHint":"افتح دار بملء الشاشة وبدون إنترنت على هذا الجهاز.","set.installBtn":"تثبيت التطبيق","set.installIOS":"على آيفون وآيباد: اضغط زر المشاركة ثم إضافة إلى الشاشة الرئيسية.","set.installManual":"استخدم قائمة المتصفح لتثبيت دار أو إضافته إلى الشاشة الرئيسية.","set.installed":"مثبَّت","set.installedBody":"دار يعمل الآن كتطبيق مثبَّت على هذا الجهاز.","nav.grp.group":"المجموعة","nav.grp.dev":"التطوير","nav.grp.brok":"الوساطة","nav.grp.cons":"الإنشاءات",
   "vert.dev":"التطوير","vert.brok":"الوساطة","vert.cons":"الإنشاءات",
   "group.sub3":"ثلاثة قطاعات وثلاث دول وملكية واحدة",
   "group.openVertical":"فتح","pnl.revenue":"الإيراد","pnl.cost":"التكلفة","pnl.margin":"الهامش","pnl.marginPct":"هامش",
@@ -1524,13 +1552,13 @@ const DarPermissions = {
   roles: ['owner','groupops','branch','leasing','finance','maintenance','tenant'],
   icons: {owner:'star', groupops:'grid', branch:'building', leasing:'spark', finance:'coins', maintenance:'wrench', tenant:'home'},
   screens: {
-    owner:      ['dashboard','devsales','brokerage','construction','portfolio','leases','collections','maintenance','owners','pipeline','approvals','accesslog','settings'],
-    groupops:   ['dashboard','devsales','brokerage','construction','portfolio','leases','collections','maintenance','owners','pipeline','accesslog','settings'],
-    branch:     ['dashboard','devsales','brokerage','construction','portfolio','leases','collections','maintenance','owners','pipeline','settings'],
-    leasing:    ['dashboard','devsales','portfolio','leases','pipeline','settings'],
-    finance:    ['dashboard','devsales','collections','leases','owners','accesslog','settings'],
-    maintenance:['dashboard','maintenance','portfolio','settings'],
-    tenant:     ['tenant','settings']
+    owner:      ['dashboard','devsales','brokerage','construction','portfolio','leases','collections','maintenance','owners','pipeline','approvals','accesslog','myspace','settings'],
+    groupops:   ['dashboard','devsales','brokerage','construction','portfolio','leases','collections','maintenance','owners','pipeline','accesslog','myspace','settings'],
+    branch:     ['dashboard','devsales','brokerage','construction','portfolio','leases','collections','maintenance','owners','pipeline','myspace','settings'],
+    leasing:    ['dashboard','devsales','portfolio','leases','pipeline','myspace','settings'],
+    finance:    ['dashboard','devsales','collections','leases','owners','accesslog','myspace','settings'],
+    maintenance:['dashboard','maintenance','portfolio','myspace','settings'],
+    tenant:     ['tenant','myspace','settings']
   },
   caps: {
     owner:      {pay:false, woManage:false, woRaise:false, pipeline:false, approve:true,  convert:false},
@@ -1546,18 +1574,18 @@ const DarPermissions = {
     {key:'nav.grp.dev', items:['devsales','portfolio','leases','collections','maintenance','owners','pipeline']},
     {key:'nav.grp.brok', items:['brokerage']},
     {key:'nav.grp.cons', items:['construction']},
-    {key:'nav.grp.account', items:['tenant','settings']}
+    {key:'nav.grp.account', items:['myspace','tenant','settings']}
   ],
   screenNav: {dashboard:'nav.overview', devsales:'nav.devsales', brokerage:'nav.brokerage', construction:'nav.construction',
     portfolio:'nav.portfolio', leases:'nav.leases', collections:'nav.collections', maintenance:'nav.maintenance',
-    owners:'nav.owners', pipeline:'nav.pipeline', tenant:'nav.myspace', approvals:'nav.approvals',
+    owners:'nav.owners', pipeline:'nav.pipeline', tenant:'nav.myhome', approvals:'nav.approvals', myspace:'nav.myspace',
     accesslog:'nav.accesslog', settings:'nav.settings'},
   screenIcon: {dashboard:'grid', devsales:'key', brokerage:'spark', construction:'wrench', portfolio:'building',
-    leases:'key', collections:'coins', maintenance:'wrench', owners:'star', pipeline:'spark', tenant:'home',
+    leases:'key', collections:'coins', maintenance:'wrench', owners:'star', pipeline:'spark', tenant:'home', myspace:'user',
     approvals:'stamp', accesslog:'shield', settings:'gear'},
   screenSub: {dashboard:'dash.sub', devsales:'dev.sub', brokerage:'brok.sub', construction:'cons.sub',
     portfolio:'pf.sub', leases:'lease.sub', collections:'col.sub', maintenance:'wo.sub', owners:'own.sub',
-    pipeline:'pipe.sub', tenant:'tenant.sub', approvals:'approvals.sub', accesslog:'log.sub', settings:'set.sub'},
+    pipeline:'pipe.sub', tenant:'tenant.sub', approvals:'approvals.sub', accesslog:'log.sub', settings:'set.sub', myspace:'myspace.sub'},
   can(role, capName){ return !!(this.caps[role] || {})[capName]; },
   canSee(role, screen){ return (this.screens[role] || []).indexOf(screen) >= 0; }
 };
@@ -2186,6 +2214,7 @@ function seedVerticals(st){
    Dar — core: state, permissions, shell, navigation
    ============================================================ */
 let S = DarData.load() || DarData.seed();
+if (!S.prefs) S.prefs = {notifApprovals:true, notifArrears:true, notifWOs:true, notifWeekly:false};
 let U = { navOpen:false, roleMenu:false, search:'', pfStatus:'all', pfType:'all',
           leaseSearch:'', colSearch:'', woStatus:'all', woSearch:'',
           period:null, statementOwner:null, modal:null, tourStep:0, confirm:null };
@@ -2581,11 +2610,10 @@ function viewPicker(){
 
 function viewRail(){
   const groups = NAV_GROUPS.map(g => {
-    const items = g.items.map(sc => {
-      const locked = !canSee(sc);
-      const active = S.screen === sc && !locked;
+    const items = g.items.filter(sc => canSee(sc)).map(sc => {
+      const active = S.screen === sc;
       let count = '';
-      if (!locked){
+      {
         if (sc === 'collections'){ const n = collectionStats().arrearsCharges.length; if (n) count = `<span class="count">${n}</span>`; }
         if (sc === 'maintenance'){ const n = openWOs().length; if (n) count = `<span class="count">${n}</span>`; }
         if (sc === 'approvals'){ const n = scopedApprovals().filter(a => a.status === 'pending').length; if (n) count = `<span class="count">${n}</span>`; }
@@ -2595,10 +2623,10 @@ function viewRail(){
         if (sc === 'pipeline'){ const n = S.enquiries.filter(e => ['new','viewing','offer'].includes(e.stage) && scopedEnts().includes(e.ent)).length; if (n) count = `<span class="count">${n}</span>`; }
       }
       return `<button class="navitem ${active ? 'active' : ''}" data-act="nav" data-arg="${sc}" ${active ? 'aria-current="page"' : ''}>
-        ${ico(SCREEN_ICON[sc])}<span>${t(SCREEN_NAV[sc])}</span>${locked ? '<span class="lock">' + ico('lock') + '</span>' : count}
+        ${ico(SCREEN_ICON[sc])}<span>${t(SCREEN_NAV[sc])}</span>${count}
       </button>`;
     }).join('');
-    return `<div class="navgroup">${t(g.key)}</div>${items}`;
+    return items ? `<div class="navgroup">${t(g.key)}</div>${items}` : '';
   }).join('');
   return `
   <aside class="rail" aria-label="${t('app.name')}">
@@ -2640,12 +2668,11 @@ function viewTabbar(){
 function modalVSheet(kind){
   const groups = kind === 'more' ? NAV_GROUPS : NAV_GROUPS.filter(g => g.key === 'nav.grp.' + kind);
   const body = groups.map(g => `<div class="sheet-hd">${t(g.key)}</div><div class="sheet-list">` +
-    g.items.map(sc => {
-      const locked = !canSee(sc);
+    g.items.filter(sc => canSee(sc)).map(sc => {
       return `<button class="navitem" data-act="nav" data-arg="${sc}">
-        ${ico(SCREEN_ICON[sc])}<span>${t(SCREEN_NAV[sc])}</span>${locked ? '<span class="lock">' + ico('lock') + '</span>' : ''}
+        ${ico(SCREEN_ICON[sc])}<span>${t(SCREEN_NAV[sc])}</span>
       </button>`;
-    }).join('') + `</div>`).join('');
+    }).join('') + `</div>`).filter(h => h.indexOf('navitem') > -1).join('');
   const extra = `<div class="sheet-hd">${t('set.title')}</div><div class="sheet-list">
       <button class="navitem" data-act="lang" data-arg="${S.lang === 'ar' ? 'en' : 'ar'}">${ico('globe')}<span>${t('common.language')}</span><span class="count">${S.lang === 'ar' ? 'EN' : 'ع'}</span></button>
       <button class="navitem" data-act="theme" data-arg="${S.theme === 'dark' ? 'light' : 'dark'}">${ico(S.theme === 'dark' ? 'sun' : 'moon')}<span>${t('common.theme')}</span></button>
@@ -2666,7 +2693,7 @@ function viewTopbar(){
   const lock = lockedEnt();
   let entBar;
   if (lock){
-    entBar = `<div class="entbar"><span class="chip accent">${ico('lock')} ${t('branch.scope', {name: ENT[lock].name[S.lang === 'ar' ? 1 : 0]})}</span></div>`;
+    entBar = `<div class="entbar"><span class="chip accent">${ico('lock')} ${t(S.role === 'tenant' ? 'tenant.scope' : 'branch.scope', {name: ENT[lock].name[S.lang === 'ar' ? 1 : 0]})}</span></div>`;
   } else {
     const btns = [['all', t('ent.all')]].concat(ENT_ORDER.map(e => [e, ENT[e].name[S.lang === 'ar' ? 1 : 0]]))
       .map(([id, label]) => `<button class="${S.ent === id ? 'on' : ''}" data-act="ent" data-arg="${id}">${label}</button>`).join('');
@@ -2735,6 +2762,7 @@ function renderScreen(screen){
     case 'owners': return viewOwners();
     case 'pipeline': return viewPipeline();
     case 'tenant': return viewTenant();
+    case 'myspace': return viewMySpace();
     case 'approvals': return viewApprovals();
     case 'accesslog': return viewAccessLog();
     case 'settings': return viewSettings();
@@ -3607,6 +3635,111 @@ function approvalsCard(list, compact){
 function cardApprovalsMini(){ return approvalsCard(S.approvals.filter(a => a.status === 'pending' && scopedEnts().includes(a.ent)).slice(0, 3)); }
 
 /* ---------- tenant ---------- */
+/* ---------- my space (every role) ---------- */
+function myPerson(){
+  if (S.role === 'tenant'){
+    const tn = myTenant();
+    return {name: nm(tn.name), nameEn: tn.name[0], ent: tn.ent, role: 'tenant', id: tn.id, email: tn.email || '', phone: tn.phone || '', since: tn.since};
+  }
+  if (S.role === 'owner'){
+    const pick = partnerOf(S.partner) || PARTNERS[0];
+    const og = ownerRecords()[0] || {ent:'ae', since:2019};
+    return {name: nm(pick.name), nameEn: pick.name[0], ent: og.ent || 'ae', role: 'owner', id: pick.id, email: '', phone: '', since: og.since};
+  }
+  const pool = S.staff.filter(x => x.role === S.role);
+  const pick = pool.find(x => S.ent === 'all' || x.ent === S.ent) || pool[0] || {id:'s0', name:['Team member','عضو فريق'], ent:'ae'};
+  return {name: nm(pick.name), nameEn: pick.name[0], ent: pick.ent, role: pick.role, id: pick.id, email: pick.email || '', phone: pick.phone || '', since: pick.since};
+}
+function slugEmail(name){
+  const ascii = String(name).toLowerCase().replace(/[^a-z\s]/g, '').trim().split(/\s+/);
+  return (ascii[0] || 'team') + '.' + (ascii.slice(1).join('') || 'user') + '@example.com';
+}
+function dummyPhone(id){
+  const n = String(id).replace(/\D/g, '') || '1';
+  return '+971 50 000 00' + String(10 + (Number(n) % 80)).padStart(2, '0');
+}
+function prefRow(key, label, hint){
+  const on = !!S.prefs[key];
+  return `<div class="pref-row">
+    <div><b>${label}</b>${hint ? '<span>' + hint + '</span>' : ''}</div>
+    <button class="toggle ${on ? 'on' : ''}" role="switch" aria-checked="${on}" data-act="pref" data-arg="${key}">
+      <span class="knob"></span><em>${on ? t('common.on') : t('common.off')}</em>
+    </button>
+  </div>`;
+}
+function viewMySpace(){
+  const me = myPerson();
+  const since = me.since ? (typeof me.since === 'number' ? String(me.since) : fmtDate(me.since)) : fmtDate(iso(addDays(today(), -420)));
+  const mine = S.log.filter(l => l.role === S.role).slice(0, 6);
+  const screens = (DarPermissions.screens[S.role] || []).filter(sc => sc !== 'settings' && sc !== 'myspace');
+  return `<div class="screen stack">
+    <div class="section-hd">
+      <div><h2>${t('myspace.title')}</h2><p>${t('myspace.sub')}</p></div>
+      <div style="flex:1"></div>
+      <span class="chip accent">${ico(ROLE_ICON[S.role])} ${t('role.' + S.role)}</span>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-hd"><div><h3>${t('myspace.profile')}</h3><p>${t('myspace.profileSub')}</p></div></div>
+        <div class="card-bd">
+          <div class="profile-hd">
+            <span class="avatar lg">${initials(me.name)}</span>
+            <div><b>${esc(me.name)}</b><span>${S.role === 'owner' ? t('role.owner') + ' · ' + t('own.group') : t('role.' + S.role) + ' · ' + ENT[me.ent].name[S.lang === 'ar' ? 1 : 0]}</span></div>
+          </div>
+          <dl class="kv">
+            <dt>${t('myspace.email')}</dt><dd dir="ltr">${esc(me.email || slugEmail(me.nameEn || me.name))}</dd>
+            <dt>${t('myspace.phone')}</dt><dd dir="ltr">${esc(me.phone || dummyPhone(me.id))}</dd>
+            <dt>${t('myspace.since')}</dt><dd>${since}</dd>
+            <dt>${t('myspace.scope')}</dt><dd>${entityLabel()}</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div><h3>${t('myspace.prefs')}</h3><p>${t('myspace.prefsSub')}</p></div></div>
+        <div class="card-bd stack">
+          <div class="pref-row">
+            <div><b>${t('common.language')}</b><span>${t('myspace.langHint')}</span></div>
+            <div class="seg">
+              <button class="${S.lang === 'en' ? 'on' : ''}" data-act="lang" data-arg="en">English</button>
+              <button class="${S.lang === 'ar' ? 'on' : ''}" data-act="lang" data-arg="ar">العربية</button>
+            </div>
+          </div>
+          <div class="pref-row">
+            <div><b>${t('common.theme')}</b><span>${t('myspace.themeHint')}</span></div>
+            <div class="seg">
+              <button class="${S.theme === 'light' ? 'on' : ''}" data-act="theme" data-arg="light">${t('common.light')}</button>
+              <button class="${S.theme === 'dark' ? 'on' : ''}" data-act="theme" data-arg="dark">${t('common.dark')}</button>
+            </div>
+          </div>
+          <div class="pref-hd">${t('myspace.notifs')}</div>
+          ${prefRow('notifApprovals', t('notif.approvals'), t('notif.approvalsHint'))}
+          ${prefRow('notifArrears', t('notif.arrears'), t('notif.arrearsHint'))}
+          ${prefRow('notifWOs', t('notif.wos'), t('notif.wosHint'))}
+          ${prefRow('notifWeekly', t('notif.weekly'), t('notif.weeklyHint'))}
+        </div>
+      </div>
+    </div>
+    <div class="section-split">
+      <div class="card">
+        <div class="card-hd"><div><h3>${t('myspace.activity')}</h3><p>${t('myspace.activitySub')}</p></div></div>
+        <div class="card-bd listcard">
+          ${mine.length ? mine.map(l => `<div class="lrow">
+            <span class="lead">${ico(SCREEN_ICON[l.screen] || 'grid')}</span>
+            <span class="body"><b>${t(SCREEN_NAV[l.screen] || 'nav.overview')}</b><span>${fmtDay(l.ts)} · ${fmtTime(l.ts)}</span></span>
+            <span class="tail">${l.result === 'denied' ? `<span class="chip plum">${t('log.denied')}</span>` : `<span class="chip ok">${t('log.granted')}</span>`}</span>
+          </div>`).join('') : `<div class="empty">${t('myspace.noActivity')}</div>`}
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div><h3>${t('myspace.access')}</h3><p>${t('myspace.accessSub')}</p></div></div>
+        <div class="card-bd">
+          <div class="chips-wrap">${screens.map(sc => `<span class="chip line">${ico(SCREEN_ICON[sc])} ${t(SCREEN_NAV[sc])}</span>`).join('')}</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
 function viewTenant(){
   const tn = myTenant();
   const lease = leaseOf(tn.leaseId);
@@ -5071,6 +5204,7 @@ function handleAction(act, arg, el, e){
     case 'ent': setEnt(arg); break;
     case 'lang': setLang(arg); break;
     case 'theme': setTheme(arg); break;
+    case 'pref': if (!S.prefs) S.prefs = {}; S.prefs[arg] = !S.prefs[arg]; save(); render(); break;
     case 'partner': S.partner = arg; save(); render(); break;
     case 'pfstatus': U.pfStatus = arg; render(); break;
     case 'wostatus': U.woStatus = arg; render(); break;
