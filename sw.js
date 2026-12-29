@@ -7,8 +7,8 @@ const SHELL = ['./', './index.html'];
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE)
-      .then(async c => { for (const url of SHELL) { try { await c.add(url); } catch (e) {} } })
-      .then(() => self.clients.claim())
+      .then(c => Promise.all(SHELL.map(url => c.add(url).catch(() => null))))
+      .then(() => self.skipWaiting())
   );
 });
 
