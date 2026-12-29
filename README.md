@@ -1,20 +1,4 @@
-# Dar — Property Operations
-
-A working prototype of a property operations portal for a group with three verticals:
-development, brokerage and engineering & construction, operating in Egypt, the UAE and
-Saudi Arabia. Single HTML file, no build step, no dependencies, no network calls.
-
-**Live demo:** https://emielhalim.github.io/dar/
-
-Every building, unit, buyer, tenant, owner, vendor, agent and figure in it is fictional.
-The app is a front-end prototype: role rules, the access log and approvals are enforced
-in the browser, so they show the design rather than protect anything. It is not
-production software and no part of it is described as secure.
-
-Open the demo and pick a role. Arabic and English switch with one tap and the Arabic
-interface is fully right to left. Settings > Reset restores the starting state.
-
----
+# Dar — Property Operations (prototype)
 
 A group with three verticals - development, brokerage, engineering & construction -
 operating in Egypt, the UAE and Saudi Arabia. Single-file front-end prototype, all
@@ -89,3 +73,27 @@ Deliberate limits (stated in the app)
 - All buildings, units, buyers, tenants, owners, vendors, agents and figures are
   dummy. No network calls are made at all.
 - Not production-ready and not described as secure anywhere.
+
+Responsive behaviour and browser coverage
+- Breakpoints: phone 360-430, tablet 768-1024 (both orientations), laptop 1280-1440,
+  large desktop 1600 and up. Content width is capped at 1240px on laptop and 1560px on
+  large desktop so wide screens get more columns rather than longer lines.
+- Navigation: the side rail is used from 1024px up. Below that it becomes a bottom tab
+  bar (Overview, Development, Brokerage, Construction, More) plus a grouped sheet, so
+  the vertical grouping stays visible and the nav never takes more than one row of the
+  phone screen.
+- Tables: on a phone every table becomes a card list with the same fields and the row
+  action kept. From tablet up the table stays a table and scrolls inside its own card,
+  never the page. No screen scrolls sideways at any width.
+- Touch: interactive targets are at least 44px on phone and tablet, and nothing depends
+  on hover.
+- iOS Safari: viewport height uses dvh so the address bar does not crop the layout,
+  safe-area insets keep the tab bar and header clear of the notch and home indicator,
+  form fields are 16px so focusing one does not zoom the page, and scroll containers use
+  momentum scrolling.
+- Install: where the browser offers an install prompt (Chrome and Edge on Android and
+  desktop) Settings shows an Install button that uses it. Safari on iOS has no such
+  prompt, so Settings shows the Share then Add to Home Screen instruction instead.
+- Offline: the service worker serves the page network-first and the rest cache-first,
+  so a new version is picked up when the device is online and the last copy opens when
+  it is not.

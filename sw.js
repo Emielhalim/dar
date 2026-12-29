@@ -1,7 +1,11 @@
 /* Dar — offline cache. Keep this file next to index.html: a single HTML file
    cannot register itself as a service worker, so install and offline start
-   need this companion. The app works without it. */
-const CACHE = 'dar-v1';
+   need this companion. The app works without it.
+
+   Strategy: the page itself is network-first, so a new version is picked up as
+   soon as the device is online; everything else is cache-first. Both fall back
+   to the cached copy when the network is gone. */
+const CACHE = 'dar-v2';
 const SHELL = ['./', './index.html'];
 
 self.addEventListener('install', event => {
@@ -21,12 +25,25 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
-  if (event.request.url.indexOf(location.origin) !== 0) return;
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  if (req.url.indexOf(location.origin) !== 0) return;
+
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      fetch(req).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put('./index.html', copy)).catch(() => {});
+        return res;
+      }).catch(() => caches.match('./index.html').then(hit => hit || caches.match('./')))
+    );
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request).then(hit => hit || fetch(event.request).then(res => {
+    caches.match(req).then(hit => hit || fetch(req).then(res => {
       const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(event.request, copy)).catch(() => {});
+      caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
       return res;
     }).catch(() => caches.match('./index.html')))
   );

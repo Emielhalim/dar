@@ -440,7 +440,7 @@ html[dir="rtl"] .tour .step{letter-spacing:0}
 .watermark{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
 html[dir="rtl"] .watermark{letter-spacing:0}
 .mobile-scrim{display:none}
-@media (max-width:900px){
+@media (max-width:1023px){
   .shell{grid-template-columns:1fr}
   .rail{
     position:fixed;inset-block:0;inset-inline-start:0;width:min(86vw,300px);
@@ -632,7 +632,7 @@ html[dir="rtl"] .shell{
   background-image:linear-gradient(to left, var(--surface) 0, var(--surface) calc(var(--rail) - 1px),
     var(--line) calc(var(--rail) - 1px), var(--line) var(--rail), transparent var(--rail));
 }
-@media (max-width:900px){.shell{background-image:none}}
+@media (max-width:1023px){.shell{background-image:none}}
 @media (max-width:900px){.shell::before{display:none}}
 @media print{.shell{background-image:none}}
 .bucket b{line-height:1.25}
@@ -652,6 +652,255 @@ html[dir="rtl"] .shell{
 .vt-bars i{flex:1;border-radius:3px;min-height:2px;display:block}
 .vt-val{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .vt-scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:6px}
+
+
+
+/* ============================================================
+   Dar — breakpoints
+   phone  360-560 | tablet 561-1023 | laptop 1024-1599 | large 1600+
+   ============================================================ */
+:root{--content-max:1240px;--pad:22px}
+@media (max-width:1023px){:root{--content-max:100%;--pad:16px}}
+@media (max-width:1023px){.shell{background-image:none!important}}
+@media (min-width:1600px){:root{--content-max:1560px;--pad:30px;--rail:280px}}
+.content{max-width:var(--content-max);padding:var(--pad)}
+
+/* ---------- grid blowout guards ---------- */
+.section-split > *,.card,.grid > *{min-width:0}
+.tbl-wrap{max-width:100%}
+
+/* ---------- phone & tablet navigation ---------- */
+@media (max-width:1023px){
+  .main{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  .tabbar{
+    display:flex;position:fixed;inset-inline:0;bottom:0;z-index:60;
+    background:color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter:blur(14px);border-top:1px solid var(--line);
+    padding:5px 6px calc(5px + env(safe-area-inset-bottom));
+  }
+  .tab{
+    flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    min-height:52px;border-radius:12px;font-size:10px;font-weight:650;color:var(--muted);
+    letter-spacing:.01em;padding:4px 2px;
+  }
+  .tab svg{width:19px;height:19px;opacity:.85}
+  .tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .tab.on{color:var(--accent);background:var(--accent-soft)}
+  .tab.on svg{opacity:1}
+  html[dir="rtl"] .tab{font-size:10.5px}
+  .sheet-list{display:flex;flex-direction:column;gap:2px}
+  .sheet-list .navitem{min-height:50px;font-size:14px}
+  .sheet-list .navitem svg{width:18px;height:18px}
+  .sheet-hd{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:12px 4px 4px}
+  html[dir="rtl"] .sheet-hd{letter-spacing:0}
+}
+@media (min-width:1024px){ .tabbar{display:none} }
+
+/* ---------- phone topbar: keep it one row ---------- */
+@media (max-width:600px){
+  .topbar{gap:8px;padding-block:9px}
+  .topbar-title p{display:none}
+  .topbar-title h1{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar-actions{gap:6px}
+  .rc-text span{display:none}
+  .rolechip{padding:4px 6px 4px 4px;gap:4px}
+  html[dir="rtl"] .rolechip{padding:4px 4px 4px 6px}
+  .rolechip .avatar{width:26px;height:26px;font-size:10px}
+  .topbar .iconbtn{width:40px;height:40px}
+  .rolechip{min-height:40px}
+  .tab{font-size:9.5px}
+}
+
+/* ---------- touch targets (phone + tablet) ---------- */
+@media (max-width:1023px){
+  .btn{min-height:44px;padding:11px 16px}
+  .btn.sm{min-height:44px;padding:10px 14px;font-size:13px}
+  .btn.tiny{min-height:40px;padding:8px 12px;font-size:12.5px}
+  .iconbtn{width:44px;height:44px}
+  .iconbtn svg{width:18px;height:18px}
+  .input,select.input{min-height:44px}
+  .seg{padding:4px;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{min-height:44px;min-width:44px;padding:9px 13px;font-size:12.5px;flex:0 0 auto}
+  .tabbar{gap:2px;justify-content:space-between;left:0;right:0;width:100vw;max-width:100vw}
+  .tab{flex:1 1 0;max-width:20%}
+  .rolechip{min-height:44px;padding-block:6px}
+  .rolechip .avatar{width:30px;height:30px}
+  .topbar .iconbtn{width:44px;height:44px}
+  .navitem{min-height:48px;font-size:14px}
+  .lrow{min-height:56px;padding:12px 2px}
+  .partner{min-height:40px}
+  .pop-item{min-height:46px;font-size:13.5px}
+  .chip{min-height:24px}
+  .tab:active,.btn:active,.lrow:active{transform:scale(.985)}
+}
+
+/* ---------- phone ---------- */
+@media (max-width:560px){
+  .content{padding:12px}
+  .section-hd h2{font-size:18px}
+  .section-hd p{font-size:12px}
+  .grid.g2,.grid.g3,.grid.g4,.grid.g5{grid-template-columns:1fr}
+  .section-split{grid-template-columns:1fr}
+  /* KPI cards become a compact label/value row */
+  .kpi{padding:11px 13px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+  .kpi .k-label{grid-column:1;font-size:11px}
+  .kpi .k-val{grid-column:2;grid-row:1;font-size:19px;text-align:end}
+  .kpi .k-val.sm{font-size:16px}
+  .kpi .k-sub{grid-column:1 / -1;font-size:11px}
+  .kpi .money-list{align-items:flex-end}
+  .kpi .money-list > div{font-size:15px}
+  .kpi .spark{display:none}
+  /* vertical P&L cards: full width, money stays on its own line */
+  .vcard{padding:14px}
+  .vcard .v-top{gap:9px}
+  .vcard h3{font-size:14px}
+  .vcard p{font-size:10.8px}
+  .stmt-row{font-size:12.5px}
+  .stmt-row.total{font-size:14px}
+  .money-list > div{white-space:nowrap}
+  /* dashboard trend rows */
+  .vtrend{grid-template-columns:46px 1fr auto;gap:8px}
+  .vt-bars{height:30px}
+  .vt-val{font-size:11px}
+  /* unit cards two-up */
+  .grid.unit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .unit-card{padding:11px}
+  .unit-card .u-no{font-size:14px}
+  .unit-card .u-rent{font-size:12.5px}
+  .unit-card .u-status .chip{font-size:9.5px;padding:1px 6px}
+  /* pipeline columns scroll sideways, one and a half visible */
+  .pipe{grid-template-columns:repeat(5,minmax(240px,1fr));gap:10px;scroll-snap-type:x mandatory;padding-bottom:8px}
+  .pipe-col{scroll-snap-align:start}
+  /* tables */
+  .tbl{min-width:0}
+  .tbl th{padding:7px 9px}
+  .tbl td{padding:8px 9px;font-size:12.5px}
+  .aging{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-form{grid-template-columns:1fr}
+  .modal-hd h3{font-size:15px}
+  .scrim{padding:0}
+  .toast-wrap{bottom:calc(74px + env(safe-area-inset-bottom))}
+}
+
+/* ---------- tablet ---------- */
+@media (min-width:561px) and (max-width:1023px){
+  .grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.g5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .section-split{grid-template-columns:1fr}
+  .grid.unit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tbl{min-width:640px}
+  .kpi .k-val{font-size:23px}
+}
+
+/* ---------- large desktop ---------- */
+@media (min-width:1600px){
+  body{font-size:15.5px}
+  .section-hd h2{font-size:21px}
+  .kpi .k-val{font-size:28px}
+  .kpi .k-val.sm{font-size:21px}
+  .section-split{grid-template-columns:1.9fr 1fr}
+  .grid{gap:16px}
+  .tbl td{padding:13px 14px;font-size:13.5px}
+  .tbl th{padding:10px 14px}
+  .unit-card{padding:15px}
+  .content{padding-top:26px}
+}
+
+/* ---------- responsive table strategies ---------- */
+.cardlist{display:none}
+@media (max-width:700px){
+  .card-bd:has(> .cardlist) > .tbl-wrap{display:none}
+  .cardlist{display:block}
+}
+.only-narrow{display:none}
+@media (max-width:700px){
+  .only-wide{display:none!important}
+  .only-narrow{display:block}
+  .hide-narrow{display:none!important}
+}
+.rcard{
+  border:1px solid var(--line);border-radius:14px;background:var(--surface);
+  padding:12px 13px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px;
+}
+.rcard:last-child{margin-bottom:0}
+.rcard .rc-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rcard .rc-top b{font-size:13.5px;letter-spacing:-.01em}
+.rcard .rc-top .rc-id{font-size:11px;color:var(--muted);font-weight:600}
+.rcard .rc-sub{font-size:11.5px;color:var(--muted);line-height:1.4}
+.rcard .rc-fig{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+.rcard .rc-fig > div{min-width:0}
+.rcard .rc-fig span{display:block;font-size:10px;color:var(--muted);font-weight:600}
+.rcard .rc-fig b{display:block;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcard .rc-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.rcard.tap{cursor:pointer;transition:border-color .15s,transform .15s var(--ease)}
+.rcard.tap:active{transform:scale(.99);border-color:var(--line-strong)}
+
+
+
+/* ============================================================
+   Dar — browser coverage: iOS Safari, Android Chrome,
+   desktop Safari / Firefox / Edge
+   ============================================================ */
+
+/* 1. viewport height: mobile browser chrome shrinks the viewport */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh}
+.shell{min-height:100vh;min-height:100dvh}
+@supports (height:100dvh){ body{min-height:100dvh} .shell{min-height:100dvh} }
+
+/* 2. safe areas (notch, home indicator, rounded corners) */
+@supports (padding:max(0px)){
+  .tabbar{padding-bottom:max(5px, env(safe-area-inset-bottom));padding-inline:max(6px, env(safe-area-inset-left)) max(6px, env(safe-area-inset-right))}
+  .topbar{padding-top:max(12px, env(safe-area-inset-top));padding-inline-start:max(22px, env(safe-area-inset-left));padding-inline-end:max(22px, env(safe-area-inset-right))}
+  .rail{padding-bottom:max(16px, env(safe-area-inset-bottom))}
+  .main{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  .toast-wrap{bottom:calc(20px + env(safe-area-inset-bottom))}
+  @media (max-width:1023px){ .toast-wrap{bottom:calc(76px + env(safe-area-inset-bottom))} }
+  .modal{max-height:calc(100dvh - env(safe-area-inset-top) - 16px)}
+}
+@media (max-width:1023px){
+  .topbar{padding-top:max(10px, env(safe-area-inset-top))}
+}
+
+/* 3. momentum scrolling on touch scroll containers */
+.rail-nav,.tbl-wrap,.pipe,.modal-bd,.sheet-list{-webkit-overflow-scrolling:touch}
+.pipe{overscroll-behavior-x:contain;scrollbar-width:thin}
+
+/* 4. iOS zooms any field under 16px when focused */
+@media (max-width:1023px){
+  .input,select.input,textarea.input,.search input{font-size:16px}
+  .field > label{font-size:12px}
+}
+
+/* 5. backdrop-filter and colour mixing fallbacks (older Safari, Firefox) */
+.topbar{background:rgba(243,242,238,.88)}
+html[data-theme="dark"] .topbar{background:rgba(13,18,20,.88)}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+  .topbar{background:color-mix(in srgb, var(--bg) 82%, transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+}
+.tabbar{background:rgba(255,255,255,.95)}
+html[data-theme="dark"] .tabbar{background:rgba(21,28,31,.95)}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+  .tabbar{background:color-mix(in srgb, var(--surface) 94%, transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+}
+.scrim{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.tour-scrim{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+
+/* 6. :has() fallback — without it, show the table and hide the card list */
+@supports not selector(:has(*)){
+  .cardlist{display:none!important}
+  .card-bd > .tbl-wrap{display:block}
+}
+
+/* 7. fixed rail must not sit under iOS browser chrome when scrolled */
+@media (max-width:1023px){
+  .rail{height:100vh;height:100dvh;padding-bottom:max(16px, env(safe-area-inset-bottom))}
+}
+
+/* 8. print stays clean */
+@media print{ .tabbar{display:none!important} }
 
 
 </style>
@@ -1115,7 +1364,7 @@ Object.assign(I18N.ar, {
    ============================================================ */
 Object.assign(I18N.en, {
   "nav.overview":"Group overview","nav.devsales":"Sales & handover","nav.brokerage":"Listings & deals","nav.construction":"Projects & claims",
-  "nav.grp.group":"Group","nav.grp.dev":"Development","nav.grp.brok":"Brokerage","nav.grp.cons":"Construction",
+  "tab.overview":"Overview","common.more":"More","set.install":"Install","set.installHint":"Open Dar full screen and offline on this device.","set.installBtn":"Install app","set.installIOS":"On iPhone and iPad: tap the Share button, then Add to Home Screen.","set.installManual":"Use your browser menu to install Dar or add it to your home screen.","set.installed":"Installed","set.installedBody":"Dar is running as an installed app on this device.","nav.grp.group":"Group","nav.grp.dev":"Development","nav.grp.brok":"Brokerage","nav.grp.cons":"Construction",
   "vert.dev":"Development","vert.brok":"Brokerage","vert.cons":"Construction",
   "group.sub3":"Three verticals, three countries, one ownership",
   "group.openVertical":"Open","pnl.revenue":"Revenue","pnl.cost":"Cost","pnl.margin":"Margin","pnl.marginPct":"margin",
@@ -1158,7 +1407,7 @@ Object.assign(I18N.en, {
 });
 Object.assign(I18N.ar, {
   "nav.overview":"نظرة المجموعة","nav.devsales":"المبيعات والتسليم","nav.brokerage":"العروض والصفقات","nav.construction":"المشاريع والمستخلصات",
-  "nav.grp.group":"المجموعة","nav.grp.dev":"التطوير","nav.grp.brok":"الوساطة","nav.grp.cons":"الإنشاءات",
+  "tab.overview":"نظرة عامة","common.more":"المزيد","set.install":"التثبيت","set.installHint":"افتح دار بملء الشاشة وبدون إنترنت على هذا الجهاز.","set.installBtn":"تثبيت التطبيق","set.installIOS":"على آيفون وآيباد: اضغط زر المشاركة ثم إضافة إلى الشاشة الرئيسية.","set.installManual":"استخدم قائمة المتصفح لتثبيت دار أو إضافته إلى الشاشة الرئيسية.","set.installed":"مثبَّت","set.installedBody":"دار يعمل الآن كتطبيق مثبَّت على هذا الجهاز.","nav.grp.group":"المجموعة","nav.grp.dev":"التطوير","nav.grp.brok":"الوساطة","nav.grp.cons":"الإنشاءات",
   "vert.dev":"التطوير","vert.brok":"الوساطة","vert.cons":"الإنشاءات",
   "group.sub3":"ثلاثة قطاعات وثلاث دول وملكية واحدة",
   "group.openVertical":"فتح","pnl.revenue":"الإيراد","pnl.cost":"التكلفة","pnl.margin":"الهامش","pnl.marginPct":"هامش",
@@ -2200,6 +2449,7 @@ function collectionTrend(n, ents){
 /* ---------- navigation ---------- */
 function go(screen){
   if (!S.role) return;
+  if (U.modal) closeModal();
   if (!canSee(screen)){
     logAccess(S.role, screen, 'denied');
     S.screen = screen; U.navOpen = false; save(); render(); window.scrollTo(0,0); return;
@@ -2331,6 +2581,34 @@ function viewRail(){
     </div>
   </aside>`;
 }
+function viewTabbar(){
+  const groups = {dev:['devsales','portfolio','leases','collections','maintenance','owners','pipeline'],
+                  brok:['brokerage'], cons:['construction']};
+  const cur = S.screen;
+  const active = k => k === 'dashboard' ? cur === 'dashboard' : (groups[k] || []).indexOf(cur) >= 0;
+  const tabs = [
+    ['dashboard', 'tab.overview', 'grid'],
+    ['dev', 'vert.dev', 'building'],
+    ['brok', 'vert.brok', 'spark'],
+    ['cons', 'vert.cons', 'wrench'],
+    ['more', 'common.more', 'menu']
+  ];
+  return `<nav class="tabbar" aria-label="${t('app.name')}">` + tabs.map(([k, label, icon]) =>
+    `<button class="tab ${active(k) ? 'on' : ''}" data-act="vsheet" data-arg="${k}">
+       ${ico(icon)}<span>${t(label)}</span>
+     </button>`).join('') + `</nav>`;
+}
+function modalVSheet(kind){
+  const groups = kind === 'more' ? NAV_GROUPS : NAV_GROUPS.filter(g => g.key === 'nav.grp.' + kind);
+  const body = groups.map(g => `<div class="sheet-hd">${t(g.key)}</div><div class="sheet-list">` +
+    g.items.map(sc => {
+      const locked = !canSee(sc);
+      return `<button class="navitem" data-act="nav" data-arg="${sc}">
+        ${ico(SCREEN_ICON[sc])}<span>${t(SCREEN_NAV[sc])}</span>${locked ? '<span class="lock">' + ico('lock') + '</span>' : ''}
+      </button>`;
+    }).join('') + `</div>`).join('');
+  return modalShell({ title: kind === 'more' ? t('common.more') : t('vert.' + kind), sub: t('app.line'), body });
+}
 function initials(s){
   const parts = String(s).trim().split(/\s+/);
   return ((parts[0] || '')[0] || '') + ((parts[1] || '')[0] || '');
@@ -2389,6 +2667,14 @@ function viewDenied(){
     </div>
   </div></div>`;
 }
+function rcard(o){
+  return `<div class="rcard ${o.act ? 'tap' : ''}" ${o.act ? 'data-act="' + o.act + '" data-arg="' + o.arg + '"' : ''}>
+    <div class="rc-top">${o.id ? '<span class="rc-id">' + o.id + '</span>' : ''}<b>${o.title}</b><div style="flex:1"></div>${o.chip || ''}</div>
+    ${o.sub ? '<div class="rc-sub">' + o.sub + '</div>' : ''}
+    ${o.figs && o.figs.length ? '<div class="rc-fig">' + o.figs.map(f => '<div><span>' + f.label + '</span><b>' + f.value + '</b></div>').join('') + '</div>' : ''}
+    ${o.acts ? '<div class="rc-acts">' + o.acts + '</div>' : ''}
+  </div>`;
+}
 function readOnlyBanner(){
   if (cap('pay') || cap('woManage') || cap('pipeline')) return '';
   return `<div class="banner">${ico('shield')}<span>${t('readonly.banner')}</span></div>`;
@@ -2425,6 +2711,7 @@ function render(){
       <div class="main">
         ${viewTopbar()}
         <div class="content">${allowed ? renderScreen(S.screen) : viewDenied()}</div>
+        ${viewTabbar()}
       </div>
     </div>`;
   if (U.modal) openModal(U.modal);
@@ -3381,6 +3668,11 @@ function viewAccessLog(){
           <td data-label="${t('log.result')}">${r.result === 'denied' ? `<span class="chip plum">${t('log.denied')}</span>` : `<span class="chip ok">${t('log.granted')}</span>`}</td>
         </tr>`).join('')}</tbody>
       </table></div>
+      <div class="cardlist">${rows.map(r => rcard({
+        title:t('role.' + r.role),
+        chip:r.result === 'denied' ? `<span class="chip plum">${t('log.denied')}</span>` : `<span class="chip ok">${t('log.granted')}</span>`,
+        sub:`${fmtDay(r.ts)} ${fmtTime(r.ts)}`,
+        figs:[{label:t('log.what'), value:t(SCREEN_NAV[r.screen] || r.screen)}]})).join('')}</div>
       ${rows.length ? '' : `<div class="empty">${t('log.empty')}</div>`}
     </div>
   </div>`;
@@ -3391,6 +3683,16 @@ function viewSettings(){
   const size = (function(){ try { return (JSON.stringify(S).length / 1024).toFixed(0); } catch(e){ return '0'; } })();
   return `<div class="screen stack">
     <div class="section-hd"><div><h2>${t('set.title')}</h2><p>${t('set.sub')}</p></div></div>
+    <div class="card">
+      <div class="card-hd"><div><h3>${t('set.install')}</h3><p>${t('set.installHint')}</p></div>
+        <div class="spacer"></div><span class="chip ${installMode() === 'installed' ? 'ok' : 'line'}">${installMode() === 'installed' ? t('set.installed') : 'PWA'}</span></div>
+      <div class="card-bd">
+        ${installMode() === 'prompt' ? `<button class="btn primary" data-act="install">${ico('home')} ${t('set.installBtn')}</button>` : ''}
+        ${installMode() === 'ios' ? `<p style="font-size:13px;color:var(--ink-2)">${t('set.installIOS')}</p>` : ''}
+        ${installMode() === 'manual' ? `<p style="font-size:13px;color:var(--ink-2)">${t('set.installManual')}</p>` : ''}
+        ${installMode() === 'installed' ? `<p style="font-size:13px;color:var(--ink-2)">${t('set.installedBody')}</p>` : ''}
+      </div>
+    </div>
     <div class="grid g2">
       <div class="card">
         <div class="card-hd"><div><h3>${t('set.appearance')}</h3><p>${t('set.langHint')}</p></div></div>
@@ -3620,7 +3922,8 @@ function viewGroupDashboard(){
   const partners = PARTNERS.map(p => `<button class="partner ${S.partner === p.id ? 'on' : ''}" data-act="partner" data-arg="${p.id}">
       <span class="avatar">${initials(nm(p.name))}</span><span>${nm(p.name)}</span><span class="p-role">${nm(p.role)}</span>
     </button>`).join('');
-  const series = VERTICALS.map(v => ({v, data:pnlSeries(v, 6)}));
+  const MONTHS = window.innerWidth >= 1600 ? 12 : 6;
+  const series = VERTICALS.map(v => ({v, data:pnlSeries(v, MONTHS)}));
   const maxRev = Math.max.apply(null, series.flatMap(s => s.data.map(d => d.rev)).concat([1]));
   const dev = devStats();
   const cons = S.projects.filter(p => scopedEnts().includes(p.ent));
@@ -3665,7 +3968,7 @@ function viewGroupDashboard(){
           <div class="spacer"></div><span class="chip line">${t('pnl.revenue')}</span></div>
         <div class="card-bd">
           ${VERTICALS.map(v => {
-            const data = pnlSeries(v, 6);
+            const data = pnlSeries(v, MONTHS);
             const max = Math.max.apply(null, data.map(d => d.rev).concat([1]));
             const col = v === 'dev' ? 'var(--accent)' : v === 'brok' ? 'var(--accent-2)' : 'var(--plum)';
             return `<div class="vtrend">
@@ -3674,7 +3977,7 @@ function viewGroupDashboard(){
               <span class="vt-val">${moneyFor(pnl(v).rev, single)}</span>
             </div>`;
           }).join('')}
-          <div class="vt-scale"><span>${fmtMonth(monthKeys(6)[0] + '-01')}</span><span>${fmtMonth(monthKeys(6)[5] + '-01')}</span></div>
+          <div class="vt-scale"><span>${fmtMonth(monthKeys(MONTHS)[0] + '-01')}</span><span>${fmtMonth(monthKeys(MONTHS)[MONTHS - 1] + '-01')}</span></div>
           <div class="legend"><span><i style="background:var(--accent)"></i>${nm(VERT.dev.short)}</span><span><i style="background:var(--accent-2)"></i>${nm(VERT.brok.short)}</span><span><i style="background:var(--plum)"></i>${nm(VERT.cons.short)}</span></div>
         </div>
       </div>
@@ -3740,6 +4043,16 @@ function viewDevSales(){
             </tr>`;
           }).join('')}</tbody>
         </table></div>
+        <div class="cardlist">${d.sales.map(s => {
+          const u = S.devUnits.find(x => x.id === s.unitId), proj = S.devProjects.find(p => p.id === s.projectId);
+          const paid = s.installments.reduce((a, i) => a + i.paid, 0);
+          return rcard({id:s.id, title:esc(nm(s.buyer)), chip:stateChip(s.status),
+            sub:`${u.no} · ${nm(proj.name)}<br>${t('dev.handover')} ${fmtDate(s.handover)} · ${pct((paid / s.price) * 100)} ${t('dev.paid')}`,
+            figs:[{label:t('dev.price'), value:money(s.price, ENT[s.ent].cur)},
+                  {label:t('dev.collected'), value:money(paid, ENT[s.ent].cur)},
+                  {label:t('dev.outstanding'), value:money(s.price - paid, ENT[s.ent].cur)}],
+            act:'sale', arg:s.id});
+        }).join('')}</div>
       </div>
     </div>
     <div class="section-split">
@@ -3863,6 +4176,13 @@ function viewBrokerage(){
             </tr>`;
           }).join('')}</tbody>
         </table></div>
+        <div class="cardlist">${b.listings.map(l => {
+          const ag = S.agents.find(a => a.id === l.agentId);
+          return rcard({id:l.id, title:esc(nm(l.title)), chip:stateChip(l.status),
+            sub:`${l.area} · ${t('brok.kind.' + l.kind)} · ${t('brok.mandate.' + l.mandate)}${ag ? ' · ' + esc(nm(ag.name)) : ''}`,
+            figs:[{label:t('dev.price'), value:money(l.price, ENT[l.ent].cur)},
+                  {label:t('brok.mandateEnds'), value:l.mandateExpires ? fmtDate(l.mandateExpires) : '—'}]});
+        }).join('')}</div>
       </div>
     </div>
     <div class="section-split">
@@ -3990,6 +4310,12 @@ function viewConstruction(){
               </tr>`;
             }).join('')}</tbody>
           </table></div>
+          <div class="cardlist">${c.claims.slice().sort((x, y) => parseD(y.date) - parseD(x.date)).map(cl => rcard({
+            id:cl.id, title:'IPC ' + cl.no, chip:stateChip(cl.status),
+            sub:`${cl.projectId} · ${fmtDate(cl.date)}`,
+            figs:[{label:t('cons.certifiedAmount'), value:money(cl.amount, ENT[cl.ent].cur)},
+                  {label:t('cons.cost'), value:money(cl.cost, ENT[cl.ent].cur)},
+                  {label:t('cons.margin'), value:money(cl.amount - cl.cost, ENT[cl.ent].cur)}]})).join('')}</div>
         </div>
       </div>
       <div class="card">
@@ -4007,6 +4333,13 @@ function viewConstruction(){
               </tr>`;
             }).join('')}</tbody>
           </table></div>
+          <div class="cardlist">${c.subs.map(sc => {
+            const pp = sc.contractValue ? (sc.paidToDate / sc.contractValue) * 100 : 0;
+            return rcard({title:esc(nm(sc.name)), sub:`${sc.trade} · ${t('cons.retention')} ${sc.retentionPct}%`,
+              figs:[{label:t('cons.contract'), value:money(sc.contractValue, ENT[sc.ent].cur)},
+                    {label:t('cons.paid'), value:money(sc.paidToDate, ENT[sc.ent].cur)},
+                    {label:t('cons.paidPct'), value:pct(pp)}]});
+          }).join('')}</div>
         </div>
       </div>
     </div>
@@ -4057,6 +4390,7 @@ function modalHTML(m){
     case 'enqConvert': return modalEnqConvert(m.arg);
     case 'reset': return modalReset();
     case 'statement': return modalStatement(m.arg);
+    case 'vsheet': return modalVSheet(m.arg);
     default: return '';
   }
 }
@@ -4610,6 +4944,30 @@ function doConvert(id, fd){
   toast(t('toast.converted', {name:name, lease:leaseId}));
 }
 
+/* ---------- install ---------- */
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt = e; });
+function isIOS(){
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+function isStandalone(){
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+}
+function installMode(){
+  if (isStandalone()) return 'installed';
+  if (deferredPrompt) return 'prompt';
+  if (isIOS()) return 'ios';
+  return 'manual';
+}
+async function doInstall(){
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  try { await deferredPrompt.userChoice; } catch(e){}
+  deferredPrompt = null;
+  render();
+}
+
 /* ---------- click routing ---------- */
 function handleAction(act, arg, el, e){
   switch(act){
@@ -4645,6 +5003,8 @@ function handleAction(act, arg, el, e){
     case 'reset': openModal({type:'reset'}); break;
     case 'resetConfirm': doReset(); break;
     case 'statement': openModal({type:'statement', arg}); break;
+    case 'vsheet': openModal({type:'vsheet', arg}); break;
+    case 'install': doInstall(); break;
     case 'print': window.print(); break;
     case 'doc': toast(t('common.demoDoc')); break;
     case 'modalclose': closeModal(); break;
