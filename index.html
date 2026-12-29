@@ -689,8 +689,8 @@ en: {
   "role.tenant.desc":"A resident's view: lease, payments, receipts and requests.",
   "role.switch":"Switch role","role.switchTitle":"Switch role","role.switchHint":"Switching is recorded in the access log.",
   "role.signedIn":"Signed in as","role.scopeAll":"All entities","role.scopeOne":"Single entity",
-  "picker.kicker":"Multi-entity property operations",
-  "picker.title":"One workspace for <em>buildings, leases and rent</em>.",
+  "picker.kicker":"Property operations across three verticals",
+  "picker.title":"One workspace for <em>development, brokerage and construction</em>.",
   "picker.sub":"A working prototype of a landlord-side operations portal across three entities: Egypt, the UAE and Saudi Arabia. Pick a role to see exactly what that person sees.",
   "picker.choose":"Choose a role","picker.footNote":"All names, units and figures are demo data. The app runs entirely in this browser.",
   "picker.tour":"Take the tour","picker.reset":"Reset demo data",
@@ -832,8 +832,8 @@ ar: {
   "role.tenant.desc":"رؤية الساكن: عقده ومدفوعاته وإيصالاته وطلباته.",
   "role.switch":"تبديل الدور","role.switchTitle":"تبديل الدور","role.switchHint":"التبديل يُسجَّل في سجل الوصول.",
   "role.signedIn":"مسجَّل الدخول باسم","role.scopeAll":"كل الكيانات","role.scopeOne":"كيان واحد",
-  "picker.kicker":"تشغيل عقاري متعدد الكيانات",
-  "picker.title":"مساحة واحدة <em>للمباني والعقود والإيجار</em>.",
+  "picker.kicker":"تشغيل عقاري عبر ثلاثة قطاعات",
+  "picker.title":"مساحة واحدة <em>للتطوير والوساطة والإنشاءات</em>.",
   "picker.sub":"نموذج عملي لبوابة تشغيل من جهة المالك عبر ثلاثة كيانات: مصر والإمارات والسعودية. اختر دورًا لترى بالضبط ما يراه صاحب هذا الدور.",
   "picker.choose":"اختر دورًا","picker.footNote":"كل الأسماء والوحدات والأرقام بيانات تجريبية. التطبيق يعمل بالكامل داخل هذا المتصفح.",
   "picker.tour":"ابدأ الجولة","picker.reset":"إعادة ضبط البيانات",
@@ -981,8 +981,8 @@ Object.assign(I18N.en, {
   "role.maintenance.desc":"Work orders, vendors and SLA clocks across the branch.",
   "role.tenant.desc":"Only their own lease, payment history, receipts and maintenance requests.",
   "nav.approvals":"Approvals",
-  "picker.sub":"A working prototype of a multi-entity property operation across Egypt, the UAE and Saudi Arabia. One ownership group, three branches, seven roles. Pick a role to see exactly what that person sees.",
-  "picker.partners":"One ownership group, three branches",
+  "picker.sub":"A working prototype for an ownership group that runs development, brokerage and engineering & construction across Egypt, the UAE and Saudi Arabia. Seven roles, one portfolio, every country in its own currency.",
+  "picker.partners":"One ownership group","picker.verticals":"Development · Brokerage · Construction","picker.countries":"Egypt · UAE · Saudi Arabia",
   "group.title":"Group overview","group.sub":"Three branches, three currencies, one ownership",
   "group.branches":"Branches","group.partners":"Partners","group.equalAccess":"Equal access",
   "group.actingAs":"Acting as","group.openBranch":"Open branch","group.totals":"Group totals",
@@ -1023,8 +1023,8 @@ Object.assign(I18N.ar, {
   "role.maintenance.desc":"أوامر العمل والموردون ومؤقتات اتفاقية الخدمة في الفرع.",
   "role.tenant.desc":"عقده فقط وسجل مدفوعاته وإيصالاته وطلبات الصيانة.",
   "nav.approvals":"الموافقات",
-  "picker.sub":"نموذج عملي لتشغيل عقاري متعدد الكيانات في مصر والإمارات والسعودية. مجموعة مالك واحدة وثلاثة فروع وسبعة أدوار. اختر دورًا لترى بالضبط ما يراه صاحبه.",
-  "picker.partners":"مجموعة مالك واحدة وثلاثة فروع",
+  "picker.sub":"نموذج عملي لمجموعة مالكة تدير التطوير والوساطة والهندسة والإنشاءات في مصر والإمارات والسعودية. سبعة أدوار ومحفظة واحدة، وكل دولة بعملتها.",
+  "picker.partners":"مجموعة مالك واحدة","picker.verticals":"التطوير · الوساطة · الإنشاءات","picker.countries":"مصر · الإمارات · السعودية",
   "group.title":"نظرة المجموعة","group.sub":"ثلاثة فروع وثلاث عملات وملكية واحدة",
   "group.branches":"الفروع","group.partners":"الشركاء","group.equalAccess":"صلاحيات متساوية",
   "group.actingAs":"تعمل باسم","group.openBranch":"فتح الفرع","group.totals":"إجمالي المجموعة",
@@ -2273,9 +2273,9 @@ function viewPicker(){
       <h1>${t('picker.title')}</h1>
       <p>${t('picker.sub')}</p>
       <div class="hstack" style="margin-top:16px;gap:8px">
-        <span class="tag">${ico('building')} ${S.buildings.length} ${t('own.buildings').toLowerCase()}</span>
-        <span class="tag">${ico('key')} ${S.units.length} ${t('kpi.units')}</span>
-        <span class="tag">${ico('globe')} ${t('picker.partners')}</span>
+        <span class="tag">${ico('grid')} ${t('picker.verticals')}</span>
+        <span class="tag">${ico('globe')} ${t('picker.countries')}</span>
+        <span class="tag">${ico('building')} ${S.buildings.length} ${t('own.buildings').toLowerCase()} · ${S.units.length} ${t('kpi.units').toLowerCase()}</span>
         <span class="demo-note">${ico('alert')} ${t('app.demo')}</span>
       </div>
     </div>
