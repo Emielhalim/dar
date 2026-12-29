@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="dar-build" content="94299bc57c">
+<meta name="dar-build" content="74018d60ef">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d6f66">
 <meta name="description" content="Dar - Property Operations. A front-end prototype of a multi-entity property operations portal. All data is fictional.">
@@ -964,6 +964,20 @@ html[dir="rtl"] .toggle{padding:4px 4px 4px 10px}
 .chips-wrap{display:flex;flex-wrap:wrap;gap:6px}
 .chips-wrap .chip{max-width:100%}
 
+
+/* ---------- showcase mode: locked screens ---------- */
+.navitem.islocked{opacity:.62}
+.navitem.islocked .lock{opacity:.75}
+.card.lockedpreview{max-width:560px;margin:26px auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 22px}
+.card.lockedpreview .lockbig{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--surface-3);color:var(--ink-2);margin-bottom:2px}
+.card.lockedpreview h2{font-size:19px;letter-spacing:-.01em;margin-top:4px}
+.card.lockedpreview p{font-size:13px;color:var(--ink-2);max-width:42ch}
+.lockedmeta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.lockedmeta > div{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:8px 12px;min-width:0}
+.lockedmeta span{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.lockedmeta b{display:block;font-size:12.5px;font-weight:600;margin-top:2px}
+html[dir="rtl"] .lockedmeta span{letter-spacing:0}
+
 /* 8. print stays clean */
 @media print{ .tabbar{display:none!important} }
 
@@ -1429,7 +1443,7 @@ Object.assign(I18N.ar, {
    ============================================================ */
 Object.assign(I18N.en, {
   "nav.overview":"Group overview","nav.devsales":"Sales & handover","nav.brokerage":"Listings & deals","nav.construction":"Projects & claims",
-  "tab.overview":"Overview","upd.title":"A new version of Dar is ready","upd.body":"Update when it suits you. Nothing you are doing is lost.","upd.action":"Update","upd.later":"Not now","tenant.scope":"Your home: {name}","nav.myhome":"My home","myspace.title":"My space","myspace.sub":"Your own profile, preferences and recent activity.","myspace.profile":"Profile","myspace.profileSub":"How you appear in Dar.","myspace.email":"Email","myspace.phone":"Mobile","myspace.since":"With the group since","myspace.scope":"Data you can open","myspace.prefs":"Preferences","myspace.prefsSub":"Language, theme and what you get told about.","myspace.langHint":"Applies to the whole app on this device.","myspace.themeHint":"Light or dark, kept on this device.","myspace.notifs":"Notifications","myspace.activity":"Recent activity","myspace.activitySub":"The last few things you opened.","myspace.noActivity":"Nothing yet. Open a screen and it shows up here.","myspace.access":"What you can open","myspace.accessSub":"Set by your role. Anything outside it is not shown at all.","common.on":"On","common.off":"Off","notif.approvals":"Approvals waiting on me","notif.approvalsHint":"When something needs your decision.","notif.arrears":"Arrears and collections","notif.arrearsHint":"When a payment goes past its due date.","notif.wos":"Work orders assigned to me","notif.wosHint":"New jobs and SLA warnings.","notif.weekly":"Weekly summary","notif.weeklyHint":"One digest every Sunday morning.","common.more":"More","set.install":"Install","set.installHint":"Open Dar full screen and offline on this device.","set.installBtn":"Install app","set.installIOS":"On iPhone and iPad: tap the Share button, then Add to Home Screen.","set.installManual":"Use your browser menu to install Dar or add it to your home screen.","set.installed":"Installed","set.installedBody":"Dar is running as an installed app on this device.","nav.grp.group":"Group","nav.grp.dev":"Development","nav.grp.brok":"Brokerage","nav.grp.cons":"Construction",
+  "tab.overview":"Overview","upd.title":"A new version of Dar is ready","upd.body":"Update when it suits you. Nothing you are doing is lost.","upd.action":"Update","upd.later":"Not now","tenant.scope":"Your home: {name}","nav.myhome":"My home","myspace.title":"My space","myspace.sub":"Your own profile, preferences and recent activity.","myspace.profile":"Profile","myspace.profileSub":"How you appear in Dar.","myspace.email":"Email","myspace.phone":"Mobile","myspace.since":"With the group since","myspace.scope":"Data you can open","myspace.prefs":"Preferences","myspace.prefsSub":"Language, theme and what you get told about.","myspace.langHint":"Applies to the whole app on this device.","myspace.themeHint":"Light or dark, kept on this device.","myspace.notifs":"Notifications","myspace.activity":"Recent activity","myspace.activitySub":"The last few things you opened.","myspace.noActivity":"Nothing yet. Open a screen and it shows up here.","myspace.access":"What you can open","myspace.accessSub":"Set by your role. Anything outside it is not shown at all.","prefs.mode":"Mode","prefs.showcase":"Showcase mode","prefs.showcaseHint":"Lists every screen for every role and locks the ones this role cannot open, so a walkthrough shows the whole product.","locked.badge":"Locked for this role","locked.title":"This screen belongs to {roles}","locked.body":"You are viewing as {role}. Turn off Showcase mode to see only what this role can open.","locked.what":"What it covers","locked.back":"Go to my space","common.screen":"Screen","common.on":"On","common.off":"Off","notif.approvals":"Approvals waiting on me","notif.approvalsHint":"When something needs your decision.","notif.arrears":"Arrears and collections","notif.arrearsHint":"When a payment goes past its due date.","notif.wos":"Work orders assigned to me","notif.wosHint":"New jobs and SLA warnings.","notif.weekly":"Weekly summary","notif.weeklyHint":"One digest every Sunday morning.","common.more":"More","set.install":"Install","set.installHint":"Open Dar full screen and offline on this device.","set.installBtn":"Install app","set.installIOS":"On iPhone and iPad: tap the Share button, then Add to Home Screen.","set.installManual":"Use your browser menu to install Dar or add it to your home screen.","set.installed":"Installed","set.installedBody":"Dar is running as an installed app on this device.","nav.grp.group":"Group","nav.grp.dev":"Development","nav.grp.brok":"Brokerage","nav.grp.cons":"Construction",
   "vert.dev":"Development","vert.brok":"Brokerage","vert.cons":"Construction",
   "group.sub3":"Three verticals, three countries, one ownership",
   "group.openVertical":"Open","pnl.revenue":"Revenue","pnl.cost":"Cost","pnl.margin":"Margin","pnl.marginPct":"margin",
@@ -1472,7 +1486,7 @@ Object.assign(I18N.en, {
 });
 Object.assign(I18N.ar, {
   "nav.overview":"نظرة المجموعة","nav.devsales":"المبيعات والتسليم","nav.brokerage":"العروض والصفقات","nav.construction":"المشاريع والمستخلصات",
-  "tab.overview":"نظرة عامة","upd.title":"إصدار جديد من دار جاهز","upd.body":"حدّث وقت ما يناسبك، ولن تفقد أي شيء تعمل عليه.","upd.action":"تحديث","upd.later":"لاحقًا","tenant.scope":"مسكنك: {name}","nav.myhome":"مسكني","myspace.title":"مساحتي","myspace.sub":"ملفك وتفضيلاتك ونشاطك الأخير.","myspace.profile":"الملف","myspace.profileSub":"كيف يظهر اسمك في دار.","myspace.email":"البريد الإلكتروني","myspace.phone":"الجوال","myspace.since":"مع المجموعة منذ","myspace.scope":"البيانات المتاحة لك","myspace.prefs":"التفضيلات","myspace.prefsSub":"اللغة والمظهر وما تصلك عنه إشعارات.","myspace.langHint":"يُطبَّق على التطبيق كله على هذا الجهاز.","myspace.themeHint":"فاتح أو داكن، محفوظ على هذا الجهاز.","myspace.notifs":"الإشعارات","myspace.activity":"النشاط الأخير","myspace.activitySub":"آخر ما فتحته.","myspace.noActivity":"لا يوجد بعد. افتح أي شاشة وستظهر هنا.","myspace.access":"ما يمكنك فتحه","myspace.accessSub":"يحدده دورك، وما هو خارجه لا يظهر أصلًا.","common.on":"مفعّل","common.off":"متوقف","notif.approvals":"موافقات بانتظاري","notif.approvalsHint":"عندما يحتاج شيء قرارك.","notif.arrears":"المتأخرات والتحصيل","notif.arrearsHint":"عندما يتجاوز دفعة موعد استحقاقها.","notif.wos":"أوامر عمل مسندة إليّ","notif.wosHint":"أعمال جديدة وتحذيرات الـSLA.","notif.weekly":"ملخص أسبوعي","notif.weeklyHint":"رسالة واحدة صباح كل أحد.","common.more":"المزيد","set.install":"التثبيت","set.installHint":"افتح دار بملء الشاشة وبدون إنترنت على هذا الجهاز.","set.installBtn":"تثبيت التطبيق","set.installIOS":"على آيفون وآيباد: اضغط زر المشاركة ثم إضافة إلى الشاشة الرئيسية.","set.installManual":"استخدم قائمة المتصفح لتثبيت دار أو إضافته إلى الشاشة الرئيسية.","set.installed":"مثبَّت","set.installedBody":"دار يعمل الآن كتطبيق مثبَّت على هذا الجهاز.","nav.grp.group":"المجموعة","nav.grp.dev":"التطوير","nav.grp.brok":"الوساطة","nav.grp.cons":"الإنشاءات",
+  "tab.overview":"نظرة عامة","upd.title":"إصدار جديد من دار جاهز","upd.body":"حدّث وقت ما يناسبك، ولن تفقد أي شيء تعمل عليه.","upd.action":"تحديث","upd.later":"لاحقًا","tenant.scope":"مسكنك: {name}","nav.myhome":"مسكني","myspace.title":"مساحتي","myspace.sub":"ملفك وتفضيلاتك ونشاطك الأخير.","myspace.profile":"الملف","myspace.profileSub":"كيف يظهر اسمك في دار.","myspace.email":"البريد الإلكتروني","myspace.phone":"الجوال","myspace.since":"مع المجموعة منذ","myspace.scope":"البيانات المتاحة لك","myspace.prefs":"التفضيلات","myspace.prefsSub":"اللغة والمظهر وما تصلك عنه إشعارات.","myspace.langHint":"يُطبَّق على التطبيق كله على هذا الجهاز.","myspace.themeHint":"فاتح أو داكن، محفوظ على هذا الجهاز.","myspace.notifs":"الإشعارات","myspace.activity":"النشاط الأخير","myspace.activitySub":"آخر ما فتحته.","myspace.noActivity":"لا يوجد بعد. افتح أي شاشة وستظهر هنا.","myspace.access":"ما يمكنك فتحه","myspace.accessSub":"يحدده دورك، وما هو خارجه لا يظهر أصلًا.","prefs.mode":"الوضع","prefs.showcase":"وضع العرض","prefs.showcaseHint":"يعرض كل الشاشات لكل دور، ويقفل ما لا يمكن لهذا الدور فتحه، حتى تُظهر المنصة كاملة أثناء العرض.","locked.badge":"مقفلة على هذا الدور","locked.title":"هذه الشاشة مخصّصة لـ {roles}","locked.body":"أنت تستعرض بصفتك {role}. أوقف وضع العرض لترى فقط ما يمكن لهذا الدور فتحه.","locked.what":"ماذا تغطي","locked.back":"إلى مساحتي","common.screen":"الشاشة","common.on":"مفعّل","common.off":"متوقف","notif.approvals":"موافقات بانتظاري","notif.approvalsHint":"عندما يحتاج شيء قرارك.","notif.arrears":"المتأخرات والتحصيل","notif.arrearsHint":"عندما يتجاوز دفعة موعد استحقاقها.","notif.wos":"أوامر عمل مسندة إليّ","notif.wosHint":"أعمال جديدة وتحذيرات الـSLA.","notif.weekly":"ملخص أسبوعي","notif.weeklyHint":"رسالة واحدة صباح كل أحد.","common.more":"المزيد","set.install":"التثبيت","set.installHint":"افتح دار بملء الشاشة وبدون إنترنت على هذا الجهاز.","set.installBtn":"تثبيت التطبيق","set.installIOS":"على آيفون وآيباد: اضغط زر المشاركة ثم إضافة إلى الشاشة الرئيسية.","set.installManual":"استخدم قائمة المتصفح لتثبيت دار أو إضافته إلى الشاشة الرئيسية.","set.installed":"مثبَّت","set.installedBody":"دار يعمل الآن كتطبيق مثبَّت على هذا الجهاز.","nav.grp.group":"المجموعة","nav.grp.dev":"التطوير","nav.grp.brok":"الوساطة","nav.grp.cons":"الإنشاءات",
   "vert.dev":"التطوير","vert.brok":"الوساطة","vert.cons":"الإنشاءات",
   "group.sub3":"ثلاثة قطاعات وثلاث دول وملكية واحدة",
   "group.openVertical":"فتح","pnl.revenue":"الإيراد","pnl.cost":"التكلفة","pnl.margin":"الهامش","pnl.marginPct":"هامش",
@@ -2517,7 +2531,7 @@ function go(screen){
   if (!S.role) return;
   if (U.modal) closeModal();
   if (!canSee(screen)){
-    logAccess(S.role, screen, 'denied');
+    if (!S.prefs.showcase) logAccess(S.role, screen, 'denied');
     S.screen = screen; U.navOpen = false; save(); render(); window.scrollTo(0,0); return;
   }
   S.screen = screen; U.navOpen = false; U.search = ''; save(); render(); window.scrollTo(0,0);
@@ -2610,10 +2624,11 @@ function viewPicker(){
 
 function viewRail(){
   const groups = NAV_GROUPS.map(g => {
-    const items = g.items.filter(sc => canSee(sc)).map(sc => {
-      const active = S.screen === sc;
+    const items = g.items.filter(sc => canSee(sc) || S.prefs.showcase).map(sc => {
+      const locked = !canSee(sc);
+      const active = S.screen === sc && !locked;
       let count = '';
-      {
+      if (!locked){
         if (sc === 'collections'){ const n = collectionStats().arrearsCharges.length; if (n) count = `<span class="count">${n}</span>`; }
         if (sc === 'maintenance'){ const n = openWOs().length; if (n) count = `<span class="count">${n}</span>`; }
         if (sc === 'approvals'){ const n = scopedApprovals().filter(a => a.status === 'pending').length; if (n) count = `<span class="count">${n}</span>`; }
@@ -2622,8 +2637,8 @@ function viewRail(){
         if (sc === 'devsales'){ const n = S.sales.filter(s2 => scopedEnts().includes(s2.ent)).length; if (n) count = `<span class="count">${n}</span>`; }
         if (sc === 'pipeline'){ const n = S.enquiries.filter(e => ['new','viewing','offer'].includes(e.stage) && scopedEnts().includes(e.ent)).length; if (n) count = `<span class="count">${n}</span>`; }
       }
-      return `<button class="navitem ${active ? 'active' : ''}" data-act="nav" data-arg="${sc}" ${active ? 'aria-current="page"' : ''}>
-        ${ico(SCREEN_ICON[sc])}<span>${t(SCREEN_NAV[sc])}</span>${count}
+      return `<button class="navitem ${active ? 'active' : ''} ${locked ? 'islocked' : ''}" data-act="nav" data-arg="${sc}" ${active ? 'aria-current="page"' : ''}>
+        ${ico(SCREEN_ICON[sc])}<span>${t(SCREEN_NAV[sc])}</span>${locked ? '<span class="lock">' + ico('lock') + '</span>' : count}
       </button>`;
     }).join('');
     return items ? `<div class="navgroup">${t(g.key)}</div>${items}` : '';
@@ -2668,9 +2683,10 @@ function viewTabbar(){
 function modalVSheet(kind){
   const groups = kind === 'more' ? NAV_GROUPS : NAV_GROUPS.filter(g => g.key === 'nav.grp.' + kind);
   const body = groups.map(g => `<div class="sheet-hd">${t(g.key)}</div><div class="sheet-list">` +
-    g.items.filter(sc => canSee(sc)).map(sc => {
-      return `<button class="navitem" data-act="nav" data-arg="${sc}">
-        ${ico(SCREEN_ICON[sc])}<span>${t(SCREEN_NAV[sc])}</span>
+    g.items.filter(sc => canSee(sc) || S.prefs.showcase).map(sc => {
+      const locked = !canSee(sc);
+      return `<button class="navitem ${locked ? 'islocked' : ''}" data-act="nav" data-arg="${sc}">
+        ${ico(SCREEN_ICON[sc])}<span>${t(SCREEN_NAV[sc])}</span>${locked ? '<span class="lock">' + ico('lock') + '</span>' : ''}
       </button>`;
     }).join('') + `</div>`).filter(h => h.indexOf('navitem') > -1).join('');
   const extra = `<div class="sheet-hd">${t('set.title')}</div><div class="sheet-list">
@@ -2725,6 +2741,22 @@ function viewTopbar(){
       </div>
     </div>
   </header>`;
+}
+function viewLockedPreview(screen){
+  const holders = DarPermissions.roles.filter(r => DarPermissions.canSee(r, screen));
+  return `<div class="screen"><div class="card lockedpreview">
+    <div class="lockbig">${ico('lock')}</div>
+    <span class="chip line">${t('locked.badge')}</span>
+    <h2>${t('locked.title', {roles: holders.map(r => t('role.' + r)).join(' · ')})}</h2>
+    <p>${t('locked.body', {role: t('role.' + S.role)})}</p>
+    <div class="lockedmeta">
+      <div><span>${t('common.screen')}</span><b>${t(SCREEN_NAV[screen] || 'nav.overview')}</b></div>
+      <div><span>${t('locked.what')}</span><b>${t(SCREEN_SUB[screen] || 'dash.sub')}</b></div>
+    </div>
+    <div class="hstack" style="justify-content:center;margin-top:14px">
+      <button class="btn sm primary" data-act="nav" data-arg="myspace">${ico('user')} ${t('locked.back')}</button>
+    </div>
+  </div></div>`;
 }
 function viewDenied(){
   return `<div class="screen"><div class="card denied">
@@ -2781,7 +2813,7 @@ function render(){
       <div class="mobile-scrim" data-act="navclose"></div>
       <div class="main">
         ${viewTopbar()}
-        <div class="content">${allowed ? renderScreen(S.screen) : viewDenied()}</div>
+        <div class="content">${allowed ? renderScreen(S.screen) : (S.prefs.showcase ? viewLockedPreview(S.screen) : viewDenied())}</div>
         ${viewTabbar()}
       </div>
     </div>`;
@@ -3716,6 +3748,8 @@ function viewMySpace(){
           ${prefRow('notifArrears', t('notif.arrears'), t('notif.arrearsHint'))}
           ${prefRow('notifWOs', t('notif.wos'), t('notif.wosHint'))}
           ${prefRow('notifWeekly', t('notif.weekly'), t('notif.weeklyHint'))}
+          <div class="pref-hd">${t('prefs.mode')}</div>
+          ${prefRow('showcase', t('prefs.showcase'), t('prefs.showcaseHint'))}
         </div>
       </div>
     </div>
@@ -3859,6 +3893,13 @@ function viewSettings(){
   const size = (function(){ try { return (JSON.stringify(S).length / 1024).toFixed(0); } catch(e){ return '0'; } })();
   return `<div class="screen stack">
     <div class="section-hd"><div><h2>${t('set.title')}</h2><p>${t('set.sub')}</p></div></div>
+    <div class="card">
+      <div class="card-hd"><div><h3>${t('prefs.showcase')}</h3><p>${t('prefs.showcaseHint')}</p></div>
+        <div class="spacer"></div><span class="chip ${S.prefs.showcase ? 'accent' : 'line'}">${S.prefs.showcase ? t('common.on') : t('common.off')}</span></div>
+      <div class="card-bd">
+        ${prefRow('showcase', t('prefs.showcase'), t('prefs.showcaseHint'))}
+      </div>
+    </div>
     <div class="card">
       <div class="card-hd"><div><h3>${t('set.install')}</h3><p>${t('set.installHint')}</p></div>
         <div class="spacer"></div><span class="chip ${installMode() === 'installed' ? 'ok' : 'line'}">${installMode() === 'installed' ? t('set.installed') : 'PWA'}</span></div>
