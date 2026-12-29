@@ -4311,7 +4311,7 @@ function viewConstruction(){
             }).join('')}</tbody>
           </table></div>
           <div class="cardlist">${c.claims.slice().sort((x, y) => parseD(y.date) - parseD(x.date)).map(cl => rcard({
-            id:cl.id, title:'IPC ' + cl.no, chip:stateChip(cl.status),
+            title:'IPC ' + cl.no, chip:stateChip(cl.status),
             sub:`${cl.projectId} · ${fmtDate(cl.date)}`,
             figs:[{label:t('cons.certifiedAmount'), value:money(cl.amount, ENT[cl.ent].cur)},
                   {label:t('cons.cost'), value:money(cl.cost, ENT[cl.ent].cur)},
