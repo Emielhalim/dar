@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta name="dar-build" content="d367fa57da">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d6f66">
 <meta name="description" content="Dar - Property Operations. A front-end prototype of a multi-entity property operations portal. All data is fictional.">
@@ -908,6 +909,33 @@ html[data-theme="dark"] .tabbar{background:rgba(21,28,31,.95)}
   .rail{height:100vh;height:100dvh;padding-bottom:max(16px, env(safe-area-inset-bottom))}
 }
 
+
+/* ---------- update notice ---------- */
+.updnotice{
+  position:fixed;z-index:58;display:none;align-items:center;gap:10px;
+  left:50%;transform:translateX(-50%) translateY(6px);
+  bottom:calc(74px + env(safe-area-inset-bottom));
+  width:max-content;max-width:min(420px,calc(100vw - 20px));
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;
+  box-shadow:var(--shadow-lg);padding:9px 10px 9px 12px;
+  opacity:0;transition:opacity .18s var(--ease),transform .18s var(--ease);
+}
+.updnotice.on{display:flex;opacity:1;transform:translateX(-50%) translateY(0)}
+.updnotice .upd-txt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.updnotice .upd-txt b{font-size:12.5px;font-weight:650;line-height:1.25}
+.updnotice .upd-txt span{font-size:11.5px;color:var(--muted);line-height:1.3}
+.updnotice .upd-acts{display:flex;align-items:center;gap:6px;flex:none}
+.updnotice .btn{min-height:34px;padding:7px 12px;font-size:12.5px}
+.updnotice .iconbtn{width:34px;height:34px;border-radius:9px}
+@media (min-width:1024px){
+  .updnotice{bottom:20px;left:auto;inset-inline-end:24px;transform:translateY(6px)}
+  .updnotice.on{transform:translateY(0)}
+}
+@media (max-width:430px){
+  .updnotice{flex-direction:column;align-items:stretch;gap:8px;max-width:calc(100vw - 16px)}
+  .updnotice .upd-acts{justify-content:flex-end}
+}
+
 /* 8. print stays clean */
 @media print{ .tabbar{display:none!important} }
 
@@ -1373,7 +1401,7 @@ Object.assign(I18N.ar, {
    ============================================================ */
 Object.assign(I18N.en, {
   "nav.overview":"Group overview","nav.devsales":"Sales & handover","nav.brokerage":"Listings & deals","nav.construction":"Projects & claims",
-  "tab.overview":"Overview","common.more":"More","set.install":"Install","set.installHint":"Open Dar full screen and offline on this device.","set.installBtn":"Install app","set.installIOS":"On iPhone and iPad: tap the Share button, then Add to Home Screen.","set.installManual":"Use your browser menu to install Dar or add it to your home screen.","set.installed":"Installed","set.installedBody":"Dar is running as an installed app on this device.","nav.grp.group":"Group","nav.grp.dev":"Development","nav.grp.brok":"Brokerage","nav.grp.cons":"Construction",
+  "tab.overview":"Overview","upd.title":"A new version of Dar is ready","upd.body":"Update when it suits you. Nothing you are doing is lost.","upd.action":"Update","upd.later":"Not now","common.more":"More","set.install":"Install","set.installHint":"Open Dar full screen and offline on this device.","set.installBtn":"Install app","set.installIOS":"On iPhone and iPad: tap the Share button, then Add to Home Screen.","set.installManual":"Use your browser menu to install Dar or add it to your home screen.","set.installed":"Installed","set.installedBody":"Dar is running as an installed app on this device.","nav.grp.group":"Group","nav.grp.dev":"Development","nav.grp.brok":"Brokerage","nav.grp.cons":"Construction",
   "vert.dev":"Development","vert.brok":"Brokerage","vert.cons":"Construction",
   "group.sub3":"Three verticals, three countries, one ownership",
   "group.openVertical":"Open","pnl.revenue":"Revenue","pnl.cost":"Cost","pnl.margin":"Margin","pnl.marginPct":"margin",
@@ -1416,7 +1444,7 @@ Object.assign(I18N.en, {
 });
 Object.assign(I18N.ar, {
   "nav.overview":"نظرة المجموعة","nav.devsales":"المبيعات والتسليم","nav.brokerage":"العروض والصفقات","nav.construction":"المشاريع والمستخلصات",
-  "tab.overview":"نظرة عامة","common.more":"المزيد","set.install":"التثبيت","set.installHint":"افتح دار بملء الشاشة وبدون إنترنت على هذا الجهاز.","set.installBtn":"تثبيت التطبيق","set.installIOS":"على آيفون وآيباد: اضغط زر المشاركة ثم إضافة إلى الشاشة الرئيسية.","set.installManual":"استخدم قائمة المتصفح لتثبيت دار أو إضافته إلى الشاشة الرئيسية.","set.installed":"مثبَّت","set.installedBody":"دار يعمل الآن كتطبيق مثبَّت على هذا الجهاز.","nav.grp.group":"المجموعة","nav.grp.dev":"التطوير","nav.grp.brok":"الوساطة","nav.grp.cons":"الإنشاءات",
+  "tab.overview":"نظرة عامة","upd.title":"إصدار جديد من دار جاهز","upd.body":"حدّث وقت ما يناسبك، ولن تفقد أي شيء تعمل عليه.","upd.action":"تحديث","upd.later":"لاحقًا","common.more":"المزيد","set.install":"التثبيت","set.installHint":"افتح دار بملء الشاشة وبدون إنترنت على هذا الجهاز.","set.installBtn":"تثبيت التطبيق","set.installIOS":"على آيفون وآيباد: اضغط زر المشاركة ثم إضافة إلى الشاشة الرئيسية.","set.installManual":"استخدم قائمة المتصفح لتثبيت دار أو إضافته إلى الشاشة الرئيسية.","set.installed":"مثبَّت","set.installedBody":"دار يعمل الآن كتطبيق مثبَّت على هذا الجهاز.","nav.grp.group":"المجموعة","nav.grp.dev":"التطوير","nav.grp.brok":"الوساطة","nav.grp.cons":"الإنشاءات",
   "vert.dev":"التطوير","vert.brok":"الوساطة","vert.cons":"الإنشاءات",
   "group.sub3":"ثلاثة قطاعات وثلاث دول وملكية واحدة",
   "group.openVertical":"فتح","pnl.revenue":"الإيراد","pnl.cost":"التكلفة","pnl.margin":"الهامش","pnl.marginPct":"هامش",
@@ -2489,6 +2517,7 @@ function setLang(lang){
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   render();
+  if (typeof refreshUpdateNotice === 'function') refreshUpdateNotice();
 }
 function setTheme(theme){
   S.theme = theme; save();
@@ -4958,6 +4987,55 @@ function doConvert(id, fd){
   toast(t('toast.converted', {name:name, lease:leaseId}));
 }
 
+/* ---------- update notice ----------
+   A deploy is never applied behind the visitor's back. We compare the build
+   stamp of the page that is running with the one being served, and offer an
+   update. Dismissing keeps it away for that version on this device. */
+var DAR_BUILD = (document.querySelector('meta[name="dar-build"]') || {}).content || '';
+var updateStamp = null;
+function showUpdateNotice(stamp){
+  updateStamp = stamp;
+  var el = document.getElementById('updNotice');
+  if (!el){
+    el = document.createElement('div');
+    el.id = 'updNotice';
+    el.className = 'updnotice';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    document.body.appendChild(el);
+  }
+  el.innerHTML = '<div class="upd-txt"><b>' + t('upd.title') + '</b><span>' + t('upd.body') + '</span></div>' +
+    '<div class="upd-acts"><button class="btn primary sm" data-act="updapply">' + t('upd.action') + '</button>' +
+    '<button class="iconbtn" data-act="upddismiss" aria-label="' + t('upd.later') + '" title="' + t('upd.later') + '">' + ico('close') + '</button></div>';
+  el.classList.add('on');
+}
+function hideUpdateNotice(){ updateStamp = null; var el = document.getElementById('updNotice'); if (el) el.classList.remove('on'); }
+function refreshUpdateNotice(){ if (updateStamp) showUpdateNotice(updateStamp); }
+function dismissUpdate(){
+  try { if (updateStamp) localStorage.setItem('dar-update-dismissed', updateStamp); } catch(e){}
+  hideUpdateNotice();
+}
+function applyUpdate(){
+  var reg = window.__darReg, done = false;
+  function go(){ if (done) return; done = true; location.reload(); }
+  if (reg && reg.waiting){
+    navigator.serviceWorker.addEventListener('controllerchange', go, {once:true});
+    try { reg.waiting.postMessage({type:'SKIP_WAITING'}); } catch(e){}
+    setTimeout(go, 1200);
+  } else { go(); }
+}
+function checkForUpdate(){
+  if (!DAR_BUILD || !window.fetch) return;
+  fetch('index.html?u=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.text() : ''; }).then(function(txt){
+    var m = /<meta name="dar-build" content="([^"]+)"/.exec(txt || '');
+    if (!m || m[1] === DAR_BUILD) return;
+    var dismissed = null;
+    try { dismissed = localStorage.getItem('dar-update-dismissed'); } catch(e){}
+    if (dismissed === m[1] || updateStamp === m[1]) return;
+    showUpdateNotice(m[1]);
+  }).catch(function(){});
+}
+
 /* ---------- install ---------- */
 let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt = e; });
@@ -5019,6 +5097,8 @@ function handleAction(act, arg, el, e){
     case 'statement': openModal({type:'statement', arg}); break;
     case 'vsheet': openModal({type:'vsheet', arg}); break;
     case 'install': doInstall(); break;
+    case 'updapply': applyUpdate(); break;
+    case 'upddismiss': dismissUpdate(); break;
     case 'print': window.print(); break;
     case 'doc': toast(t('common.demoDoc')); break;
     case 'modalclose': closeModal(); break;
@@ -5154,26 +5234,14 @@ function installPWA(){
     document.head.appendChild(apple);
   } catch(e){}
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
-    /* Update path: check for a new worker on load and when the page comes back
-       into view; when a new worker takes control, reload once so the visitor
-       lands on the current build instead of a cached older one. */
-    var hadController = !!navigator.serviceWorker.controller;
-    var reloading = false;
-    navigator.serviceWorker.addEventListener('controllerchange', function(){
-      if (!hadController || reloading) return;
-      var last = 0;
-      try { last = Number(sessionStorage.getItem('dar-last-reload') || 0); } catch(e){}
-      if (Date.now() - last < 15000) return;
-      reloading = true;
-      try { sessionStorage.setItem('dar-last-reload', String(Date.now())); } catch(e){}
-      location.reload();
-    });
     navigator.serviceWorker.register('sw.js').then(function(reg){
+      window.__darReg = reg;
       var lastCheck = 0;
       function check(){
-        if (Date.now() - lastCheck < 30000) return;
+        if (Date.now() - lastCheck < 15000) return;
         lastCheck = Date.now();
         try { reg.update(); } catch(e){}
+        checkForUpdate();
       }
       check();
       document.addEventListener('visibilitychange', function(){

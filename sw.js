@@ -2,18 +2,19 @@
    single HTML file cannot register itself as a service worker, so install and
    offline start need this companion. The app works without it.
 
-   Update path: the cache name carries the version, a new worker takes over as
-   soon as it installs (skipWaiting), old caches are deleted on activate, and the
-   page itself is fetched network-first so a deploy is never masked by a cached
-   copy. The page reloads itself once when a new worker takes control. */
-const CACHE = 'dar-v3';
+   Update path: the cache name carries the version and old caches are deleted on
+   activate. The page itself is fetched network-first, so a deploy is never
+   masked by a cached copy. A new worker does NOT take over on its own: it waits
+   until the visitor taps the in-app update notice, which posts SKIP_WAITING and
+   then reloads. Nothing reloads behind the visitor's back. */
+const CACHE = 'dar-v4';
 const SHELL = ['./', './index.html'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE)
       .then(c => Promise.all(SHELL.map(url => c.add(new Request(url, {cache:'reload'})).catch(() => null))))
-      .then(() => self.skipWaiting())
+      .then(() => { /* the page asks us to activate when the visitor taps update */ })
   );
 });
 
@@ -42,6 +43,11 @@ self.addEventListener('fetch', event => {
         return res;
       }).catch(() => caches.match('./index.html').then(hit => hit || caches.match('./')))
     );
+    return;
+  }
+
+  if (req.url.indexOf('?u=') > -1) {
+    event.respondWith(fetch(req, {cache:'no-store'}).catch(() => caches.match('./index.html')));
     return;
   }
 
